@@ -19,7 +19,7 @@ eg:<p class="editor-note"></p>
 * 布尔属性：他们只能有跟它的属性名一样的属性值  eg：disabled  <input type="text" disabled>
  
 ### 
-![剖析HTML文档](https://imgchr.com/i/Kz3erF)
+![剖析HTML文档](https://s2.ax1x.com/2019/11/04/Kz3erF.png)
 * <!DOCTYPE html>: 声明文档类型.
 ### 
 ### 
