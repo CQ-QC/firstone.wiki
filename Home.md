@@ -6,4 +6,4 @@
 ### git pull
 ### git push
 ## HTML
-### https://mdn.mozillademos.org/files/16475/element.png
+### "[块级元素](https://developer.mozilla.org/en-US/docs/Web/HTML/Block-level_elements)"&"[内联元素](https://developer.mozilla.org/en-US/docs/Web/HTML/Inline_elements)"
