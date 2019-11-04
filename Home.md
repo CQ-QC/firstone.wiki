@@ -1,6 +1,7 @@
 # 记笔记
 ## Github初识
-常用标签git add
+常用标签
+### git add
 ### git commit
 ### git pull
 ### git push
