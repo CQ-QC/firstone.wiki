@@ -15,9 +15,12 @@
 1. 在元素和属性之间有个空格space (如果已经有一个或多个属性，就与前一个属性之间有一个空格.)
 2. 属性后面紧跟着一个“=”符号.
 3. 有一个属性值,由一对引号“ ”引起来.
-
-
+eg:<p class="editor-note"></p>
+* 布尔属性：他们只能有跟它的属性名一样的属性值  eg：disabled  <input type="text" disabled>
+ 
 ### 
+![剖析HTML文档](https://imgchr.com/i/Kz3erF)
+* <!DOCTYPE html>: 声明文档类型.
 ### 
 ### 
 
