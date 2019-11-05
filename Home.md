@@ -33,3 +33,11 @@ eg:<p class="editor-note"></p>
 ### 实体引用： 在HTML中包含特殊字符![实体引用： 在HTML中包含特殊字符](https://s2.ax1x.com/2019/11/04/KzGSts.png)
 ### 注释<!--和-->
 
+## head里面可以用的东西
+* <title></title>
+* <meta charset="utf-8">;<meta **name**="author" **content**="Chris Mills">
+* <link rel="shortcut icon" sizes="144×144" href="favicon.ico" type="image/x-icon">//标签及浏览器每一个打开的页面中的标签页
+* CSS 样式：eg:<link rel="stylesheet" href="my-css-file.css">//<link> 元素经常位于文档的头部。这个link元素有2个属性，rel="stylesheet"表明这是文档的样式表，而 href包含了样式表文件的路径：
+* JavaScript让网页有交互功能：eg:<script src="my-js-file.js"></script>//<script> 部分没必要非要放在文档头部；实际上，把它放在文档的尾部（在 </body>标签之前）是一个更好的选择，这样可以确保在加载脚本之前浏览器已经解析了HTML内容（如果脚本加载某个不存在的元素，浏览器会报错）。
+
+<script src="my-js-file.js"></script>
