@@ -41,3 +41,54 @@ eg:<p class="editor-note"></p>
 * JavaScript让网页有交互功能：eg:<script src="my-js-file.js"></script>//<script> 部分没必要非要放在文档头部；实际上，把它放在文档的尾部（在 </body>标签之前）是一个更好的选择，这样可以确保在加载脚本之前浏览器已经解析了HTML内容（如果脚本加载某个不存在的元素，浏览器会报错）。
 
 <script src="my-js-file.js"></script>
+## 列表 Lists
+1. 无序 Unordered
+<ul>
+  <li>豆浆</li>
+  <li>油条</li>
+  <li>豆汁</li>
+  <li>焦圈</li>
+</ul>
+2. 有序 Ordered
+<ol>
+  <li>沿着条路走到头</li>
+  <li>右转</li>
+  <li>直行穿过第一个十字路口</li>
+  <li>在第三个十字路口处左转</li>
+  <li>继续走 300 米，学校就在你的右手边</li>
+</ol>
+3. 嵌套列表 Nesting lists
+<ol>
+  <li>先用蛋白一个、盐半茶匙及淀粉两大匙搅拌均匀，调成“腌料”，鸡胸肉切成约一厘米见方的碎丁并用“腌料”搅拌均匀，腌渍半小时。</li>
+  <li>用酱油一大匙、淀粉水一大匙、糖半茶匙、盐四分之一茶匙、白醋一茶匙、蒜末半茶匙调拌均匀，调成“综合调味料”。</li>
+  <li>鸡丁腌好以后，色拉油下锅烧热，先将鸡丁倒入锅内，用大火快炸半分钟，炸到变色之后，捞出来沥干油汁备用。</li>
+  <li>在锅里留下约两大匙油，烧热后将切好的干辣椒下锅，用小火炒香后，再放入花椒粒和葱段一起爆香。随后鸡丁重新下锅，用大火快炒片刻后，再倒入“综合调味料”继续快炒。
+    <ul>
+      <li>如果你采用正宗川菜做法，最后只需加入花生米，炒拌几下就可以起锅了。</li>
+      <li>如果你在北方，可加入黄瓜丁、胡萝卜丁和花生米，翻炒后起锅。</li>
+    </ul>
+  </li>
+</ol>
+## 重点强调
+### 强调
+* <p>I am <em>glad</em> you weren't <em>late</em>.</p>
+### 非常重要
+* <p>This liquid is <strong>highly toxic</strong> —
+if you drink it, <strong>you may <em>die</em></strong>.</p>
+### 斜体字、粗体字、下划线...
+* <i> 被用来传达传统上用斜体表达的意义：外国文字，分类名称，技术术语，一种思想……
+* <b> 被用来传达传统上用粗体表达的意义：关键字，产品名称，引导句……
+* <u> 被用来传达传统上用下划线表达的意义：专有名词，拼写错误……
+## 超链接
+<p>I'm creating a link to
+<a href="https://www.mozilla.org/en-US/"
+   title="The best place to find more information about Mozilla's
+          mission and how to contribute">the Mozilla homepage</a>.
+</p>
+* 块级链接
+<a href="https://www.mozilla.org/en-US/">
+  <img src="mozilla-image.png" alt="mozilla logo that links to the mozilla homepage">
+</a>
+## 统一资源定位符(URL)与路径(path)快速入门
+1. 统一资源定位符（英文：Uniform Resource Locator，简写：URL）是一个定义了在网络上的位置的一个文本字符串。
+2. 
