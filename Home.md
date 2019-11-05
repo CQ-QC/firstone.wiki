@@ -3,7 +3,6 @@
 ###常用标签
 * git commit
 * git pull
-* git push
 * $ cd D:/workspace/firstone(文件所在根目录地址)//文件位置定位到firstone中
 * 输入ls来查看firstone文件夹中有什么文件
 * git add//git add simple-eg.txt 
