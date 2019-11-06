@@ -91,4 +91,11 @@ if you drink it, <strong>you may <em>die</em></strong>.</p>
 </a>
 ## 统一资源定位符(URL)与路径(path)快速入门
 1. 统一资源定位符（英文：Uniform Resource Locator，简写：URL）是一个定义了在网络上的位置的一个文本字符串。
-2. 
+* 指向当前目录：href="contacts.html"、
+* 指向子目录： href="projects/index.html"
+* 指向上级目录：href="../pdfs/project-brief.pdf"
+2. 文档片段：href="contacts.html#Mailing_address"
+## 绝对URL和相对URL
+* 绝对URL：指向由其在Web上的绝对位置定义的位置
+* 相对URL： 指向与您链接的文件相关的位置
+## 电子邮件链接：<a href="**mailto:**nowhere@mozilla.org">Send email to nowhere</a>
