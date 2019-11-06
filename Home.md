@@ -101,3 +101,31 @@ if you drink it, <strong>you may <em>die</em></strong>.</p>
 * 绝对URL：指向由其在Web上的绝对位置定义的位置
 * 相对URL： 指向与您链接的文件相关的位置
 ## 电子邮件链接：<a href="**mailto:**nowhere@mozilla.org">Send email to nowhere</a>
+
+## 描述列表 (description list)
+<dl>
+  <dt>内心独白</dt>
+    <dd>戏剧中，某个角色对自己的内心活动或感受进行念白表演，这些台词只面向观众，而其他角色不会听到。</dd>
+  <dt>语言独白</dt>
+    <dd>戏剧中，某个角色把自己的想法直接进行念白表演，观众和其他角色都可以听到。</dd>
+  <dt>旁白</dt>
+    <dd>戏剧中，为渲染幽默或戏剧性效果而进行的场景之外的补充注释念白，只面向观众，内容一般都是角色的感受、想法、以及一些背景信息等。</dd>
+</dl>
+
+## 引用
+* 块引用
+<blockquote cite="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/blockquote">
+  <p>The <strong>HTML <code>&lt;blockquote&gt;</code> Element</strong> (or <em>HTML Block
+  Quotation Element</em>) indicates that the enclosed text is an extended quotation.</p>
+</blockquote>
+* 行内引用
+
+## 缩略语
+<p>我们使用 <**abbr title=**"超文本标记语言（Hypertext Markup Language）">HTML**</abbr>** 来组织网页文档。</p>
+
+## 上标和下标
+<p>咖啡因的化学方程式是 C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>。</p>
+<p>如果 x<sup>2</sup> 的值为 9，那么 x 的值必为 3 或 -3。</p>
+
+## HTML 验证
+https://validator.w3.org/
