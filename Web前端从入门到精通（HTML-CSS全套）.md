@@ -58,8 +58,53 @@ type属性：改变前面标记的样式（一般都是用css去控制）
 # 表格标签 ->table tr th td caption等
 注：它们之间是有嵌套关系的，要符合嵌套规范
 语义化标签：tHead,tBody,tFoot(只有tBody可以多次出现 )
+相关属性：border;cellpadding;colspan；rowspan;
 align:left,center,right
 valign:top,middle,bottom
-# 表单标签 ->form,input
+# 表单标签 ->form,input/textarea
 ## input标签有一个type属性，决定是什么控件
-
+属性值有：text;checkbox;password;radio;file;submit;reset
+## textarea cols:列 rows:行
+## select:selected;disabled;size;multiple
+## lable:id;for;name
+# div和span
+div:做一个区域划分的块
+span:对文字进行修饰的内联
+# css基本语法
+选择器 {属性1：值1；属性2：值2； }
+# css样式的引入方法
+## 1.内联样式：style属性
+## 2.内部样式：style标签
+### 区别：内部样式的代码可以复用，符合W3C的规范标准，将结构与样式分开处理
+## 3.外部样式：引入一个单独的css文件
+通过link标签引入外部资源，rel属性指定资源跟页面的关系，href属性指定资源的地址
+通过@import方式引入外部样式（这种方式有很多问题，不建议使用）
+# css中的颜色表示法：单词表示法；十六进制表示法；rgb表示法
+# css背景样式
+## background-color/image/repeat/position/attachment
+### background-image:url(地址)
+### background-repeat：repeat-x;repeat-y;repeat(x,y);no-repeat
+### background-position:x y(数字/单词x:left,center,right;y:top,center,bottom)
+### background-attachment:背景图随滚动条移动的方式scroll(默认值)背景位置是按照当前元素进行偏移;fixed背景位置按照浏览器进行偏移
+# css边框的样式:border-style/width/color
+## border-style:solid/dashed(虚线)/dotted（点线）
+## 单独对某一条边进行单独设置：border-left/right/top/bottom-style/width/color
+## 透明颜色：transparent
+# css文字样式
+## font-family:字体类型（Arial/'Times New Roman'/微软雅黑/宋体）
+### 衬线体与非衬线体
+### 多个字体逗号隔开；字体名字出现空格要用引号‘’
+## font-size:字体大小；默认16px
+## font-weight:字体粗细（normal/bold/数值：100-900 100-500正常500-900加粗）
+## font-style:normal/italic(oblique也表示斜体，用的比较少)
+# css段落样式
+## text-decoration:下划线underline/删除线line-through/上划线overline/none（添加多个文本修饰用空格隔开）
+## text-transform:文本大小写lowercase/uppercase/capitalize(首字母大写)
+## text-indent:文本缩进2em
+### em单位，相对单位，一个em永远都是跟字体大小相同
+## text-align:文本对齐方式left/right/center/justify
+## line-height:行高（上边距+下边距+字体大小）上下边距等价
+### number（px）/scale(比例值：跟文字大小成比例)
+## letter-spacing:定义字间距
+## word-spacing:定于词间距（针对英文）
+### 英文和数字的不自动折行问题-强制折行：word-break:break-all(非常强烈的折行);world-wrap:break-word（不是那么强烈的折行，会产生一些空白区域）
