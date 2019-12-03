@@ -108,3 +108,21 @@ span:对文字进行修饰的内联
 ## letter-spacing:定义字间距
 ## word-spacing:定于词间距（针对英文）
 ### 英文和数字的不自动折行问题-强制折行：word-break:break-all(非常强烈的折行);world-wrap:break-word（不是那么强烈的折行，会产生一些空白区域）
+# css复合样式:通过空格隔开,有的无所谓顺序,font必须遵循顺序
+## background:red url() no-repeat 0 0;
+## border:1px red solid;
+## font:size,family(最少要有两个值)
+### size,family(最少要有两个值)
+### weight style size family
+### style weight size family
+### weight style size/line-height family
+# css选择器
+## ID选择器： css:#elem{}   html:id="elem"（快速创建的方法：div#选择器名+Tab）
+### 在一个页面，ID是唯一的
+### 命名的规范：有字母/数字/下划线/_/-组成，第一位不能是数字
+### 命名方式：驼峰式（searchButton小驼峰/SearchButton大驼峰）下划线式 短线式
+## class选择器：  css:.elem{}   html:class="elem"（快速创建:div.选择器名+Tab）
+### class选择器可以复用
+### 可添加多个class样式  用空格隔开
+### 多个样式的时候，样式的优先级根据css中的顺序决定，而不是class属性的顺序
+### 标签+类的写法
