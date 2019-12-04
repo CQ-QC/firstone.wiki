@@ -121,8 +121,24 @@ span:对文字进行修饰的内联
 ### 在一个页面，ID是唯一的
 ### 命名的规范：有字母/数字/下划线/_/-组成，第一位不能是数字
 ### 命名方式：驼峰式（searchButton小驼峰/SearchButton大驼峰）下划线式 短线式
+## 
 ## class选择器：  css:.elem{}   html:class="elem"（快速创建:div.选择器名+Tab）
 ### class选择器可以复用
 ### 可添加多个class样式  用空格隔开
 ### 多个样式的时候，样式的优先级根据css中的顺序决定，而不是class属性的顺序
 ### 标签+类的写法
+## 标签选择器/TAG选择器：div{}  <div>...</div>
+### ①去掉某些标签得默认样式时②复杂的选择器中  如：层次选择器
+## 群组选择器：用逗号隔开  div,#first,.second{background: hotpink;}
+## 通配选择器：*{} （所有标签都适用，一锅端）
+## 层次选择器
+### 后代：M N{}/M下的所有N
+### 父子：M>N{}/紧挨着M的N
+### 兄弟：M~N{}/当前M下的所有兄弟N标签
+### 相邻：M+N{}/相邻的下一个，中间隔着不可，前面不可
+## 属性选择器div[class]{}/div[class=box]{完全匹配}/div[class*=box]{部分匹配} /div[class^=box]{起始}/div[class$=box]{结束匹配}/div[class][id]
+## 伪类选择器：CSS伪类用于向某些元素添加特殊的效果，一般用于初始样式添加不上的时候，用伪类来添加  M：伪类{}  
+### :link 访问前的样式（只能添加给a标签）   :visited 访问后的样式（只能添加给a标签）    :hover 鼠标移入时的样式（所有标签） :active  鼠标按下时的样式（所有标签） 
+### 顺序：LVHA
+### 一般网站之设置a{} a:hover{}
+### :after  :before 通过伪类的方式给元素添加一个文本内容  例子：div:after{content:""} :cheaked  :disabled   :focus
