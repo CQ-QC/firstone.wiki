@@ -141,4 +141,13 @@ span:对文字进行修饰的内联
 ### :link 访问前的样式（只能添加给a标签）   :visited 访问后的样式（只能添加给a标签）    :hover 鼠标移入时的样式（所有标签） :active  鼠标按下时的样式（所有标签） 
 ### 顺序：LVHA
 ### 一般网站之设置a{} a:hover{}
-### :after  :before 通过伪类的方式给元素添加一个文本内容  例子：div:after{content:""} :cheaked  :disabled   :focus
+### :after  :before 通过伪类的方式给元素添加一个文本内容  例子：div:after{content:""} :cheaked（被选择）  :disabled   :focus（获取光标）  都是针对表单元素的 
+### 结构性伪类选择器 nth-of-type() 角标从1开始  1表示第一项 /n 值表示从0到无穷大 n 2n 2n+1  nth-child()[区别](https://www.cnblogs.com/pssp/p/5991029.html)
+### first-of-type
+### last-of-type
+### only-of-type
+# css的样式继承：文字相关的样式可以被继承，布局相关的样式不能被继承（默认是不能被继承的，但是可以设置继承属性 inherit值）
+# css优先级
+## 相同样式优先级，后面的优先级高
+## 内部样式与外部样式，按先后顺序
+## 单一样式优先级：style行间>id>class>tag（标签）>*（通配）>继承
