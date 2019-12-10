@@ -106,7 +106,7 @@ span:对文字进行修饰的内联
 ## line-height:行高（上边距+下边距+字体大小）上下边距等价
 ### number（px）/scale(比例值：跟文字大小成比例)
 ## letter-spacing:定义字间距
-## word-spacing:定于词间距（针对英文）
+## word-spacing:定义词间距（针对英文）
 ### 英文和数字的不自动折行问题-强制折行：word-break:break-all(非常强烈的折行);world-wrap:break-word（不是那么强烈的折行，会产生一些空白区域）
 # css复合样式:通过空格隔开,有的无所谓顺序,font必须遵循顺序
 ## background:red url() no-repeat 0 0;
@@ -151,3 +151,15 @@ span:对文字进行修饰的内联
 ## 相同样式优先级，后面的优先级高
 ## 内部样式与外部样式，按先后顺序
 ## 单一样式优先级：style行间>id>class>tag（标签）>*（通配）>继承
+## ! important:提升样式优先级，非规范方式，不建议使用（不能对继承的属性进行优先级提升）
+## 标签+类>单类
+## 群组优先级：群组选择器与单一选择器的优先级相同，靠后写的优先级高
+## 层次优先级
+### 权重比较
+### 约分比较 
+# css盒子模型
+## 组成：content(物品)->padding（盒子内填充物）->border（盒子）->margin（盒子与其他盒子的距离）
+### content：内容区域，由宽高决定
+### padding：内边距 padding-left/right/top/bottom 
+### margin:外边距
+### 注：①背景颜色会填充到margin以内的区域（不包括margin）②文字会在content区域③padding不能出现负数值，margin可以
