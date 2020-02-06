@@ -20,34 +20,51 @@ tab+shift:向前缩进
     
 </body>
 </html>
+
+
+
 # 注释：<!--    -->
 意义：①把暂时不用的代码注释起来，方便以后使用②对开发人员进行提示
 快速添加注释与删除注释：①ctrl+/②shift+alt+a(需要选中要加注释的部分)
+
+
+
 # 在一个网页中，H1标题最终要，而且一个.html文件只能有一个H1
+
 # 文本修饰标签
 <strong>加粗</strong>
 <em>斜体</em>
 <sub>下标</sub>
 <sup>上标</sup>
 <del>删除文本</del><ins>插入文本</ins>（注：一般配合使用）
+
+
 # 图片标签
 ## img->单标签
-### src:引入图片的地址
-### alt：当图片出现问题的时候，会出现一段友好的提示文字
+### src:引入图片的地址  src="图片地址"
+### alt：当图片出现问题的时候，会出现一段友好的提示文字  alt="对图片的注解"
 ### title:鼠标放到图片上的提示信息
 ### width,height:图片的大小
+
+
 # 链接标签
 ## a->双标签
 ### href属性：链接的地址
 target属性：可以改变链接打开的方式，默认情况下：在当前页面打开_self  新窗口打开：_blank
 ## base->单标签：作用就是改变链接的默认行为的，所有链接都在新窗口打开（一般写在head当中）
+
+
 ## 跳转锚点
 ### href="#XXX"  id="XXX"
 ### href="#XXX"  name="XXX"(name属性加给a标签)
+
+
 # 特殊字符
 ## &+字符
 ## 作用：解决冲突等（比如：左右尖括号，空格等）
 ## &lt;&gt;&nbsp;
+
+
 # 列表标签
 ## 无序列表 ->ul li 符合嵌套的规范
 ul和li之间不能有其他的标签，但是li里面可以有
@@ -55,21 +72,28 @@ type属性：改变前面标记的样式（一般都是用css去控制）
 ## 有序列表 ->ol li 一般用的比较少，可以用无序列表实现
 ## 定义列表 ->dl dt dd 列表项需要添加标题和对标题进行描述的内容
 注：列表之间可以互相嵌套形成多级列表
+
+
 # 表格标签 ->table tr th td caption等
 注：它们之间是有嵌套关系的，要符合嵌套规范
 语义化标签：tHead,tBody,tFoot(只有tBody可以多次出现 )
 相关属性：border;cellpadding;colspan；rowspan;
 align:left,center,right
 valign:top,middle,bottom
+
+
 # 表单标签 ->form,input/textarea
 ## input标签有一个type属性，决定是什么控件
 属性值有：text;checkbox;password;radio;file;submit;reset
 ## textarea cols:列 rows:行
-## select:selected;disabled;size;multiple
-## lable:id;for;name
+## select:selected（初始被选择）;disabled（不可选）;size（显示几个选项）;multiple（多选，比如上传文件时候）
+## lable:id;for（辅助表单，让可选择的范围变大）;name
+
+
 # div和span
 div:做一个区域划分的块
 span:对文字进行修饰的内联
+
 # css基本语法
 选择器 {属性1：值1；属性2：值2； }
 # css样式的引入方法
@@ -79,17 +103,22 @@ span:对文字进行修饰的内联
 ## 3.外部样式：引入一个单独的css文件
 通过link标签引入外部资源，rel属性指定资源跟页面的关系，href属性指定资源的地址
 通过@import方式引入外部样式（这种方式有很多问题，不建议使用）
+
+
 # css中的颜色表示法：单词表示法；十六进制表示法；rgb表示法
+
 # css背景样式
 ## background-color/image/repeat/position/attachment
 ### background-image:url(地址)
 ### background-repeat：repeat-x;repeat-y;repeat(x,y);no-repeat
 ### background-position:x y(数字/单词x:left,center,right;y:top,center,bottom)
 ### background-attachment:背景图随滚动条移动的方式scroll(默认值)背景位置是按照当前元素进行偏移;fixed背景位置按照浏览器进行偏移
+
 # css边框的样式:border-style/width/color
 ## border-style:solid/dashed(虚线)/dotted（点线）
 ## 单独对某一条边进行单独设置：border-left/right/top/bottom-style/width/color
 ## 透明颜色：transparent
+
 # css文字样式
 ## font-family:字体类型（Arial/'Times New Roman'/微软雅黑/宋体）
 ### 衬线体与非衬线体
@@ -97,6 +126,7 @@ span:对文字进行修饰的内联
 ## font-size:字体大小；默认16px
 ## font-weight:字体粗细（normal/bold/数值：100-900 100-500正常500-900加粗）
 ## font-style:normal/italic(oblique也表示斜体，用的比较少)
+
 # css段落样式
 ## text-decoration:下划线underline/删除线line-through/上划线overline/none（添加多个文本修饰用空格隔开）
 ## text-transform:文本大小写lowercase/uppercase/capitalize(首字母大写)
@@ -108,6 +138,7 @@ span:对文字进行修饰的内联
 ## letter-spacing:定义字间距
 ## word-spacing:定义词间距（针对英文）
 ### 英文和数字的不自动折行问题-强制折行：word-break:break-all(非常强烈的折行);world-wrap:break-word（不是那么强烈的折行，会产生一些空白区域）
+
 # css复合样式:通过空格隔开,有的无所谓顺序,font必须遵循顺序
 ## background:red url() no-repeat 0 0;
 ## border:1px red solid;
@@ -116,12 +147,15 @@ span:对文字进行修饰的内联
 ### weight style size family
 ### style weight size family
 ### weight style size/line-height family
+
+
 # css选择器
 ## ID选择器： css:#elem{}   html:id="elem"（快速创建的方法：div#选择器名+Tab）
 ### 在一个页面，ID是唯一的
 ### 命名的规范：有字母/数字/下划线/_/-组成，第一位不能是数字
 ### 命名方式：驼峰式（searchButton小驼峰/SearchButton大驼峰）下划线式 短线式
 ## 
+
 ## class选择器：  css:.elem{}   html:class="elem"（快速创建:div.选择器名+Tab）
 ### class选择器可以复用
 ### 可添加多个class样式  用空格隔开
@@ -129,14 +163,19 @@ span:对文字进行修饰的内联
 ### 标签+类的写法
 ## 标签选择器/TAG选择器：div{}  <div>...</div>
 ### ①去掉某些标签得默认样式时②复杂的选择器中  如：层次选择器
+
 ## 群组选择器：用逗号隔开  div,#first,.second{background: hotpink;}
+
 ## 通配选择器：*{} （所有标签都适用，一锅端）
+
 ## 层次选择器
 ### 后代：M N{}/M下的所有N
 ### 父子：M>N{}/紧挨着M的N
 ### 兄弟：M~N{}/当前M下的所有兄弟N标签
 ### 相邻：M+N{}/相邻的下一个，中间隔着不可，前面不可
+
 ## 属性选择器div[class]{}/div[class=box]{完全匹配}/div[class*=box]{部分匹配} /div[class^=box]{起始}/div[class$=box]{结束匹配}/div[class][id]
+
 ## 伪类选择器：CSS伪类用于向某些元素添加特殊的效果，一般用于初始样式添加不上的时候，用伪类来添加  M：伪类{}  
 ### :link 访问前的样式（只能添加给a标签）   :visited 访问后的样式（只能添加给a标签）    :hover 鼠标移入时的样式（所有标签） :active  鼠标按下时的样式（所有标签） 
 ### 顺序：LVHA
@@ -146,6 +185,7 @@ span:对文字进行修饰的内联
 ### first-of-type
 ### last-of-type
 ### only-of-type
+
 # css的样式继承：文字相关的样式可以被继承，布局相关的样式不能被继承（默认是不能被继承的，但是可以设置继承属性 inherit值）
 # css优先级
 ## 相同样式优先级，后面的优先级高
