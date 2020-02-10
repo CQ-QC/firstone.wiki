@@ -101,7 +101,7 @@ span:对文字进行修饰的内联
 ## 2.内部样式：style标签
 ### 区别：内部样式的代码可以复用，符合W3C的规范标准，将结构与样式分开处理
 ## 3.外部样式：引入一个单独的css文件
-通过link标签引入外部资源，rel属性指定资源跟页面的关系，href属性指定资源的地址
+通过link标签引入外部资源，rel属性指定资源跟页面的关系，href属性指定资源的地址<link rel="stylesheet" href="./common.css">
 通过@import方式引入外部样式（这种方式有很多问题，不建议使用）
 
 
@@ -161,8 +161,9 @@ span:对文字进行修饰的内联
 ### 可添加多个class样式  用空格隔开
 ### 多个样式的时候，样式的优先级根据css中的顺序决定，而不是class属性的顺序
 ### 标签+类的写法
+
 ## 标签选择器/TAG选择器：div{}  <div>...</div>
-### ①去掉某些标签得默认样式时②复杂的选择器中  如：层次选择器
+### ①去掉某些标签的默认样式时②复杂的选择器中  如：层次选择器
 
 ## 群组选择器：用逗号隔开  div,#first,.second{background: hotpink;}
 
@@ -180,7 +181,9 @@ span:对文字进行修饰的内联
 ### :link 访问前的样式（只能添加给a标签）   :visited 访问后的样式（只能添加给a标签）    :hover 鼠标移入时的样式（所有标签） :active  鼠标按下时的样式（所有标签） 
 ### 顺序：LVHA
 ### 一般网站之设置a{} a:hover{}
+
 ### :after  :before 通过伪类的方式给元素添加一个文本内容  例子：div:after{content:""} :cheaked（被选择）  :disabled   :focus（获取光标）  都是针对表单元素的 
+
 ### 结构性伪类选择器 nth-of-type() 角标从1开始  1表示第一项 /n 值表示从0到无穷大 n 2n 2n+1  nth-child()[区别](https://www.cnblogs.com/pssp/p/5991029.html)
 ### first-of-type
 ### last-of-type
@@ -197,9 +200,12 @@ span:对文字进行修饰的内联
 ## 层次优先级
 ### 权重比较
 ### 约分比较 
+
 # css盒子模型
 ## 组成：content(物品)->padding（盒子内填充物）->border（盒子）->margin（盒子与其他盒子的距离）
 ### content：内容区域，由宽高决定
 ### padding：内边距 padding-left/right/top/bottom 
 ### margin:外边距
-### 注：①背景颜色会填充到margin以内的区域（不包括margin）②文字会在content区域③padding不能出现负数值，margin可以
+### 注：①背景颜色会填充到margin以内的区域（包括：content区域，padding区域，border区域，不包括margin）②文字会在content区域③padding不能出现负数值，margin可以
+
+## 
