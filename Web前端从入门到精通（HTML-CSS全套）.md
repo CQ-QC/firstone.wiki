@@ -208,4 +208,72 @@ span:对文字进行修饰的内联
 ### margin:外边距
 ### 注：①背景颜色会填充到margin以内的区域（包括：content区域，padding区域，border区域，不包括margin）②文字会在content区域③padding不能出现负数值，margin可以
 
-## 
+# 盒子模型的一些问题
+## margin叠加问题，出现在上下margin同时存在的时候，会取值上下两个值中较大的那个
+## margin传递的问题，只会出现在嵌套的结构中，且只有margin-top有传递问题，其他三个方向没有
+## 解决办法①给父容器加边框②用父元素的padding控制
+
+# 盒子模型扩展
+## margin左右自适应可以（上下不可以），margin-left：auto；居右   margin-right：auto；居右    margin：0 anto；居中
+## width，height不设置的时候，会自动计算大小，节省代码
+
+# 标签分类
+## 按类型A~block：div,p,ul,li,h1...特性：①独占一行②支持所有样式③不写宽的话跟父元素的宽相同④所占区域是一个矩形B~inline:span,a,em,strong,img...①挨在一起，不独占一行②有些样式不支持③不写宽度的话大小由内容决定④所占区域不一定为矩形⑤内联标签之间有空隙，由换行引起C~inline-block:input,select...①挨在一起，但是支持宽高。。。
+## 布局一般用块标签，修饰文本一般用内联标签
+
+# 显示框的类型
+## display：block/inline/inline-block/none
+## display：none不占空间的隐藏 visibility:hidden占空间的隐藏
+
+# 标签嵌套规范
+## ul li；dl dt dd；table tr td；
+## 块能够嵌套内联
+    <div>
+        <span></span>
+        <a href=""></a>
+    </div>
+块能够嵌套块
+    <div>
+        <div></div>
+    </div>
+特殊：
+    <p>
+        <div></div>
+    </p>
+内联不能嵌套块
+错误写法：
+    <span>
+        <div></div>
+    </span>
+特殊：
+    <a href="">
+        <div></div>
+    </a>
+
+# 溢出隐藏
+## overflow：visible（默认）/hidden/scroll/auto/x轴，y轴
+
+# 透明度与手势
+## opacity：0透明~1不透明  0.5半透明
+## 占空间，所有的子内容也受影响
+## rgba（）只针对背景rgba（255，0，0，0.5）
+## cursor：手势(改变鼠标样式)  默认：default
+## 要自定义手势的话：准备图片格式为：.ico;.cur
+## cursor:url(./img/cursor.ico),auto;
+
+# 最大最小宽高
+## min-width；min-height；max-width；max-height；
+
+# css reset
+## *{margin：0；padding：0；}
+## ul(list-style:none;)
+## a{text-decoration:none;color:#666;}
+## a:hover{text-decoration：under-line；color：red；}
+
+例子：https://blog.csdn.net/brain_bo/article/details/81560444
+
+# 写具体页面页面的时候或一个布局效果的时候
+## 1.写结构
+## 2.css重置样式
+### 3.写具体样式
+## img{display:block;}
