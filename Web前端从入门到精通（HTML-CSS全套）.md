@@ -21,7 +21,17 @@ tab+shift:向前缩进
 </body>
 </html>
 
-
+# 快速创建
+## div#parent>div#box
+###   
+<div id="parent">
+        <div id="box"></div>
+</div>
+## div{$}*3
+###     
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
 
 # 注释：<!--    -->
 意义：①把暂时不用的代码注释起来，方便以后使用②对开发人员进行提示
@@ -277,3 +287,25 @@ span:对文字进行修饰的内联
 ## 2.css重置样式
 ### 3.写具体样式
 ## img{display:block;}
+
+
+# flex
+
+## 加给父容器的属性
+
+## display：flex；搭配margin:auto;即可上下左右居中；当子元素得宽度大于父元素时就会调整每个子元素的宽度自己适配
+## flex-direction:row(默认值，行，从左至右)row-reverse(行，反向)/column(垂直方向)/column-reverse(垂直反向)/
+## flex-wrap：用来控制子项整体单行显示还是折行显示nowrap(默认值，表示单行显示不换行)/wrap(宽度不足，换行显示)/wrap-reverse(宽度不足，换行显示，但是从下面开始)
+## flex-flow:flex-direction和flex-wrap的缩写，第一个值表示方向，第二个值表示换行，中间用空格隔开（前两个的复合写法）
+## justify-content:决定了主轴方向上子项的对齐和分布方式flex-start(默认)/flex-end()/center(居中)/space-between(两端居中对齐)/space-around(环绕)/space-evenly(均匀)
+## align-items(一行当中每个子项的排列)：中的items指的就是flex子项们，所以就是flex子项们相对于flex容器在侧轴方向上的对齐方式stretch(默认值，flex子项拉伸)/flex-start(容器顶部对齐)/flex-end(容器底部对齐)/center(垂直居中对齐)
+## align-content(多行之间的对齐方式)跟justify-content是相似且对立的属性，如果子项只有一行，则没效果stretch()/flex-start()/flex-end()/center()/space-between()/space-around()/space-evenly
+
+## 加给子容器的属性
+
+## order改变一个flex子项的排序位置，默认为0，小于0位置靠前，大于0位置靠后；#box div:nth-child(){order:}
+## flex-grow对空白空间的的处理；默认值及最小值为0，1表示剩余空间全部占满；剩余空间总和为1
+## flex-shrink空间不够，收缩；默认值为1(收缩)，最小值为0(不收缩)；
+## flex-basis分配剩余空间之前的默认大小，固定值，单位为px
+## flex是flex-grow，flex-shrink，flex-basis的复合写法；3个值，默认flex：0 1 auto；
+## align-self相当于父容器的align-content只是变成针对某一个的
