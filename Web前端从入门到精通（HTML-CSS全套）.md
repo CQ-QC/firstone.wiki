@@ -309,3 +309,52 @@ span:对文字进行修饰的内联
 ## flex-basis分配剩余空间之前的默认大小，固定值，单位为px
 ## flex是flex-grow，flex-shrink，flex-basis的复合写法；3个值，默认flex：0 1 auto；
 ## align-self相当于父容器的align-content只是变成针对某一个的
+
+
+# Grid网格布局：是一个二维的布局方法，横纵两个方向总是同时存在
+## 作用在grid容器上
+## grid-template-rows和grid-template-columns是对网格进行横纵划分，形成二维布局，单位可以是像素/百分比/自适应/fr(网格剩余空间比例单位)如果需要多个横纵网格可以用repeat(个数，值)；
+### grid-template-columns:100px 100px 200px;三列/grid-template-columns:1fr 1fr 1fr;三列，而且列宽相同/简化成：rid-template-columns:repeat（3，1fr）;
+### grid-template-rows:100px auto 25%;三行/grid-template-columns:1fr 1fr 1fr;三行，而且行宽相同；/简化成：grid-template-columns:repeat（3，1fr）;
+
+## grid-template-areas和grid-template；grid-template-areas是给网格划分区域的，grid子项只要使用grid-area属性指定其隶属于哪个区；grid-template是grid-template-rows，grid-template-columns和grid-template-areas的缩写
+### 父元素上grid-template-areas：
+“a1 a1 a1”
+“a2 a2 a3”
+“a2 a2 a3”；
+3个子元素上：
+：nth-child(1){a1};
+：nth-child(2){a2};
+：nth-child(3){a3};
+### grid-template：
+“a1 a1 a1”1fr
+“a2 a2 a3”1fr
+“a2 a2 a3”1fr
+/1fr1fr1fr；
+## grid-column-gap和grid-row-gap用来定义网格中网格间隙的尺寸
+### grid-column-gap：10px；
+### grid-row-gap：10px；
+### grid-gap是grid-column-gap和grid-row-gap的复合写法，两个值，第一个值是横向的，第二个值是纵向的；
+## justify-items和align-items；align-items指定“网格内的元素在当前网格内的”水平呈现方式，是水平拉伸显示还是左中右对齐；align-items指定了网格元素的垂直呈现方式，是垂直拉伸显示，还是上中下对齐
+### justify-items：sretch（默认）/start/center/end;(水平方向上的)
+### align-items:sretch（默认）/start/center/end;(垂直方向上的)
+### place-items是justify-items和align-items的简写；place-items：end start；第一个值对应align-items，第二个值对应justify-items
+
+## justify-content和align-content；指定“每个网格元素的”水平及垂直的分布方式；
+### justify-content：sretch（默认）/start/end/center/space-around/space-between/space-evenly;
+## align-content:sretch（默认）/start/end/center/space-around/space-between/space-evenly;
+### place-content：两个值，第一个为纵向的，第二个为横向的；
+
+## 作用在grid子项上
+### grid-column-start:水平方向上占据的起始位置1/2/3/4/5
+### grid-column-end：水平方向上占据的结束位置（可用span属性）grid-column-end：span 2;占两个位置
+### grid-row-start：垂直方向上占据的起始位置
+### grid-row-end：垂直方向上占据的结束位置（可用span属性）
+### grid-column：grid-column-start和grid-column-end的缩写grid-column：2(起始位置)/3(结束位置)；
+### grid-row：grid-row-start和grid-row-end的缩写
+### grid-area：表示当前网格所占用的区域，名字(a1,a2,a3)和位置两种表示方法grid-area:横向起始位置/纵向起始位置/横向结束位置/纵向结束位置
+### justify-self：单个网格元素的水平对齐方式
+### align-self:单个网格元素的垂直对齐方式
+### place-self：align-self和justify-self的缩写;第一个值为纵向，第二个值为横向；
+
+
