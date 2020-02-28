@@ -1,9 +1,10 @@
 # 布局标签
 ## ![](https://s2.ax1x.com/2020/02/28/3DAumn.png)
 
+# 路径
+![](https://s2.ax1x.com/2020/02/28/3Dt1N8.png)
 
-
-
+#让盒子水平居中对齐margin:0 auto; 
 
 
 
