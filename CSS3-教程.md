@@ -103,6 +103,12 @@
 ### 实际开发中用的是子绝父相
 ### 定位层叠(调整图层顺序)  z-index:1;
 
-
-## 阿里巴巴字体图标
-### 
+# 字体图标
+## icomoon 字库  http://icomoon.io 
+## 阿里 iconfont 字库   http://www.iconfont.cn/
+### 加入购物车：用脚本批量加入购物车
+var span = document.querySelectorAll('.icon-cover');
+for (var i = 0, len = span.length; i < len; i++) {
+     console.log(span[i].querySelector('span').click());
+}
+右键>检查>console
