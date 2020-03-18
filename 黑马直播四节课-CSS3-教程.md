@@ -106,9 +106,17 @@
 # 字体图标
 ## icomoon 字库  http://icomoon.io 
 ## 阿里 iconfont 字库   http://www.iconfont.cn/
-### 加入购物车：用脚本批量加入购物车
+### 1.加入购物车：用脚本批量加入购物车
 var span = document.querySelectorAll('.icon-cover');
 for (var i = 0, len = span.length; i < len; i++) {
      console.log(span[i].querySelector('span').click());
 }
-右键>检查>console
+右键>检查>console>粘贴进去，回车
+### 2.到购物车里>添加到项目>下载到本地>解压后找到如图要找的几个文件
+![](https://s1.ax1x.com/2020/03/16/8YVJxg.png)
+用文件：demo_index.html预览选择需要的图标
+### 3.html先引用字体库的CSS文件：iconfont.css
+### 4.通过类名引用 前面加iconfont 
+
+
+
