@@ -36,3 +36,6 @@
 
 # emmet语法
 ![](https://s1.ax1x.com/2020/04/08/Ghu2rT.png)
+
+# 快速格式化代码
+![](https://s1.ax1x.com/2020/04/09/G5T8MT.png)
