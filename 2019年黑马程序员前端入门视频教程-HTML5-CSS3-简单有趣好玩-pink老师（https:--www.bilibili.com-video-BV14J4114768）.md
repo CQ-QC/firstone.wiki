@@ -40,3 +40,15 @@
 # 快速格式化代码
 
 ![](https://s1.ax1x.com/2020/04/09/G5T8MT.png)
+
+# 链接伪类选择器
+## 顺序a:link/a:visited/a:hover/a:active（love hate/lv宝宝hao）
+
+# focus伪类选择器，一般对于input表单来用，“获得光标”
+
+# 单行文字垂直居中：line-height=height
+
+# 背景图片的应用位置：logo/装饰性的小图片/超大背景图
+
+# 权重叠加-计算权重
+## ![](https://s1.ax1x.com/2020/04/09/GIk4Ej.png)
