@@ -102,5 +102,5 @@
 ### 额外标签法，隔墙法，W3C推荐的做法：在浮动元素末尾添加一个空标签<div style="clear:both"></div>(空标签必须是块级元素，不能是行内元素)
 ### 父级添加overflow属性overflow:hidden/auto/scroll;
 ### **父级**添加after伪元素 ![](https://s1.ax1x.com/2020/04/13/Gvg8qP.png)
-### 父级添加双伪元素
+### 父级添加双伪元素![](https://s1.ax1x.com/2020/04/13/GvgORH.png)
 
