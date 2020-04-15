@@ -128,3 +128,13 @@
 
 ## 浮动元素不同，只会压住它下面标准流的盒子，不会压住盒子里的文字/图片（文字环绕效果）
 ## 绝对定位/固定定位才会压住下面标准流的所有内容
+
+# 元素的显示与隐藏
+## display显示隐藏
+### display：none;隐藏对象（不再占有原来的位置）
+### display:block;除了转换为块级元素外，同时还有显示元素的意思
+## visibility显示隐藏
+### visibility：visible；
+### visibility：hidden；（继续占有原位置）
+## overflow溢出显示隐藏
+### overflow:hidden/visible/scroll/auto
