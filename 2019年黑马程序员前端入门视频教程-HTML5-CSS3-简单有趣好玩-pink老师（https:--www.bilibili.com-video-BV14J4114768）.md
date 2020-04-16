@@ -138,3 +138,11 @@
 ### visibility：hidden；（继续占有原位置）
 ## overflow溢出显示隐藏
 ### overflow:hidden/visible/scroll/auto
+
+# 精灵图
+## 为什么需要精灵图：为了有效地减少服务器接收和发送请求的次数，提高页面的加载速度，出现了CSS精灵技术（CSS Script/CSS 雪碧图）
+   核心原理：将网页中一些小背景图像整合到一张大图中，这样服务器只需要一次请求就可以
+## 精灵图（sprites）的使用
+### 核心：主要针对于背景图片使用，就是把多个小背景图片整合到一张大图中
+          这个大图片称为sprites/精灵图/雪碧图
+          移动背景图片的位置，用background-position:X轴  Y轴
