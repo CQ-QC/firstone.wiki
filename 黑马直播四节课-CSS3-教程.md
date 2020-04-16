@@ -104,7 +104,8 @@
 ### 定位层叠(调整图层顺序)  z-index:1;
 
 # 字体图标
-## icomoon 字库  http://icomoon.io 
+## icomoon 字库  http://icomoon.io   使用方法视频①下载  https://www.bilibili.com/video/BV14J4114768?p=256②引用 
+ https://www.bilibili.com/video/BV14J4114768?p=257  ③追加 https://www.bilibili.com/video/BV14J4114768?p=258
 ## 阿里 iconfont 字库   http://www.iconfont.cn/
 ### 1.加入购物车：用脚本批量加入购物车
 var span = document.querySelectorAll('.icon-cover');
