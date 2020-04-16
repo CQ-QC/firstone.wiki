@@ -146,3 +146,14 @@
 ### 核心：主要针对于背景图片使用，就是把多个小背景图片整合到一张大图中
           这个大图片称为sprites/精灵图/雪碧图
           移动背景图片的位置，用background-position:X轴  Y轴
+
+# CSS三角制作
+## 一个盒子，宽高都为0，只给border，通过控制各边的边框颜色就可以，透明色（transparent）,border-left-color:;就是👈的三角
+
+# cursor：defualt(小白，默认)/pointer（小手）/text（文本）/move（四角）/not-allowed（不许点了）;
+
+# 取消表单的轮廓线  input {outline：none；}
+# 阻止拖拽文本域  textarea {resize：none；}  <textarea></textarea>尽量写在一行上，免得有空的区域
+# vertical-align设置图片或者表单（行内块元素）和文字垂直对齐baseline(默认 基线)/top/middle/bottom
+# 解决图片底部默认空白缝隙问题，原因是：行内块元素会和文字的基线对齐
+## ①给图片添加vertical-align(推荐)②将图片转换成块级元素display:block;
