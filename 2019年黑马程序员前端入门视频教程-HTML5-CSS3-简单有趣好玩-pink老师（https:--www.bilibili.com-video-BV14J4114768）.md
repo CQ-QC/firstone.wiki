@@ -149,6 +149,9 @@
 
 # CSS三角制作
 ## 一个盒子，宽高都为0，只给border，通过控制各边的边框颜色就可以，透明色（transparent）,border-left-color:;就是👈的三角
+![](https://s1.ax1x.com/2020/04/20/J1rYfP.png)
+# 直角三角形的做法：①将左边和下边的边框宽度设为0②上边框的宽度调大
+![](https://s1.ax1x.com/2020/04/20/J1rWXF.png)
 
 # cursor：defualt(小白，默认)/pointer（小手）/text（文本）/move（四角）/not-allowed（不许点了）;
 
@@ -157,3 +160,35 @@
 # vertical-align设置图片或者表单（行内块元素）和文字垂直对齐baseline(默认 基线)/top/middle/bottom
 # 解决图片底部默认空白缝隙问题，原因是：行内块元素会和文字的基线对齐
 ## ①给图片添加vertical-align(推荐)②将图片转换成块级元素display:block;
+
+# 单行文字溢出省略号显示
+## ①显示不开依然强制一行显示 white-space:nowrap;②溢出隐藏 overflow:hidden;③文字用省略号代替超出的部分 text-overflow：ellipsis
+# 多行文本溢出用省略号显示①溢出隐藏 overflow:hidden;②文字用省略号代替超出的部分 text-overflow：ellipsis③弹性伸缩盒子模型显示display:-webkit-box④限制在一个块元素显示的文本的行数  -webkit-line-clamp:2;(几行就写几)⑤设置或检索伸缩盒对象的子元素的排列方式 -webkit-box-orient:vertical;
+![](https://s1.ax1x.com/2020/04/20/J1a4wq.png)
+
+# margin负值运用：一行好几个盒子都有边框，浮动会排在一起，叠加边框就为双倍，避免的方法是运用margin-left：-XXX；（值为边框的大小）
+# 鼠标经过边框换颜色，一般下面的盒子会背压一边不变，解决办法①如果盒子没有定位，则鼠标经过添加相对定位即可②鼠标经过z-index:1;
+![](https://s1.ax1x.com/2020/04/20/J1wIRU.png)
+
+
+# CSS初始化（CSS reset）
+## *{margin:0;padding:0}em,i{font-style:normal}li{list-style:none}img{border:0;vertical-align:middle}button{cursor:pointer}a{color:#666;text-decoration:none}a:hover{color:#c81623}button,input{font-family:Microsoft YaHei,Heiti SC,tahoma,arial,Hiragino Sans GB,"\5B8B\4F53",sans-serif}body{-webkit-font-smoothing:antialiased;background-color:#fff;font:12px/1.5 Microsoft YaHei,Heiti SC,tahoma,arial,Hiragino Sans GB,"\5B8B\4F53",sans-serif;color:#666}.hide,.none{display:none}.clearfix:after{visibility:hidden;clear:both;display:block;content:".";height:0}.clearfix{*zoom:1}
+
+# HTML5新增的语义化标签
+![](https://s1.ax1x.com/2020/04/20/J12ATe.png)
+
+# HTML5新增的视频标签video
+## 各属性
+![](https://s1.ax1x.com/2020/04/20/J1hort.png)
+## 兼容性问题
+![](https://s1.ax1x.com/2020/04/20/J1hIKI.png)
+
+# HTML5新增的音频标签audio
+![](https://s1.ax1x.com/2020/04/20/J17yqA.png)
+
+# 新增属性选择器
+![](https://s1.ax1x.com/2020/04/20/J1X2Is.png)
+
+# 结构伪类选择器
+![](https://s1.ax1x.com/2020/04/20/J1xPPA.png)
+## nth-child![](https://s1.ax1x.com/2020/04/20/J1vY4A.png)
