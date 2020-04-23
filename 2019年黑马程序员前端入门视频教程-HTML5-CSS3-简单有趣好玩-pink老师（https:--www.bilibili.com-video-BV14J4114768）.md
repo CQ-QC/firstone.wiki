@@ -192,3 +192,26 @@
 # 结构伪类选择器
 ![](https://s1.ax1x.com/2020/04/20/J1xPPA.png)
 ## nth-child![](https://s1.ax1x.com/2020/04/20/J1vY4A.png)
+
+# 伪元素选择器：可以帮助用CSS创建新标签元素，不需要html，简化了html结构
+## ::before
+## ::after
+## 注意：
+### 通过CSS创建的元素是行内元素
+### 新创建的元素在文档树中找不到，所以叫伪元素
+### 语法element::before
+### before和after必须有content属性
+### before在父元素内容的前面创建元素，after在父元素内容的后面插入元素
+### 伪元素选择器和标签选择器一样，权重为1
+## 使用：①右箭头及鼠标经过：hover遮罩②清除浮动![](https://s1.ax1x.com/2020/04/23/JwDTPK.png)![](https://s1.ax1x.com/2020/04/23/JwrGZR.png)
+
+# CSS3盒子模型
+## 以前border和padding都会撑大盒子，只能计算减掉
+## CSS3中可以通过box-sizing来指定盒子模型，有2个值：即可指定content-box、boeder-box
+## 两种情况①box-sizing：content-box；盒子大小是width+border+padding②box-sizing：border-box；盒子大小为width
+
+
+# CSS3的其他特性
+## 图片变模糊
+### cs滤镜filter   filter:blur(5px);模糊处理
+## 计算盒子宽度width：calc函数
