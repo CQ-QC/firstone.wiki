@@ -215,3 +215,6 @@
 ## 图片变模糊
 ### cs滤镜filter   filter:blur(5px);模糊处理
 ## 计算盒子宽度width：calc函数
+
+# CSS3的calc函数
+## width:calc(100%-80px);
