@@ -28,6 +28,9 @@
 ### box-shadow:h-shadow(*水平阴影) v-shadow(*垂直阴影) blur(模糊距离) spread(阴影的尺寸) color(颜色) inset(将外部阴影outset改成内阴影)
 ### 不占空间，不影响其他盒子的排列
 ### box-shadow:0px 2px 4px 0px rgba(0,0,0,.1);
+
+
+
 ## 2D转换:转换(transform)是CSS3中具有颠覆性的特征之一，可以实现元素的位移，旋转，缩放等效果。移动：translate旋转：rotate缩放：scale（如果有多个变换用空格隔开）
 ### translate
 ### transform:translate(x,y);
@@ -46,7 +49,7 @@
 过渡动画： 是从一个状态 渐渐的过渡到另外一个状态
 可以让我们页面更好看，更动感十足，虽然 低版本浏览器不支持（ie9以下版本） 但是不会影响页面布局。
 我们现在经常和 :hover 一起 搭配使用。
-### transition：过渡的属性 花费的时间（单位为s） 运动的曲线 何时开始（单位为s）；
+### transition：过渡的属性(哪个属性过渡) 花费的时间（单位为s） 运动的曲线 何时开始（单位为s）；
 ### 如果要所有属性都变化过渡，写一个all就可以
 ### 谁做过渡给谁加
 ### transition：all 1s;
