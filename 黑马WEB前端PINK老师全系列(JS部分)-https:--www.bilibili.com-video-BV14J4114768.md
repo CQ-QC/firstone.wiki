@@ -205,7 +205,52 @@ a:对象名.属性名 的方式 console.log(obj.uname)
 b:对象名['属性名']  console.log（obj['sex']）
 c:调用对象的方法 sayHi  对象名.方法名()  obj.sayHi()  千万记得小括号
 
-②利用new Object创建对象③利用构造函数创建对象
+②利用new Object创建对象
+var obj = new Object();
+obj.uname='张三丰';
+obj.age=18;
+obj.sex='男'；
+obj.sayHi=function(){
+    console.log('hi~')
+}  
+a：利用 = 赋值的方法  添加对象的属性和方法
+b：每个属性和方法之间用 ； 结束
+c:调用 console.log(obj.uname)/console.log(obj[''sex'])/obj.sayHi()
+③利用构造函数创建对象:因为前面来个那种方式一次只能创建一个对象，如果想要很多的属性和方法是大量相同的话，只能可以利用函数的方法 重复这些相同的代码，把这个函数称为构造函数，因为这个函数里面封装的是对象，而不是普通的代码，它就是把我们对象里面一些相同的属性和方法抽象出来封装到函数里面
+function 构造函数名（）{
+   this.属性=值；
+   this.方法=function(){}
+}
+new 构造函数名（）；
+eg：
+function Star(uname,age,sex){
+    this.uname=uname;
+    this.age=age;
+    this.sex=sex;
+    this.sing=function(){}
+}
+var ldh=new Star('刘德华',18,'男')；//调用函数返回的是一个对象
+console.log(ldh.name);console.log(ldh['sex'])
+
+a:构造函数的名字首字母要大写
+b:构造函数不需要return就可以返回结果
+c:调用构造函数必须使用new
+d:只要new Star()调用函数就创建一个对象
+e:属性和方法前面必须添加this
+
+
+# new关键字执行时会做的四件事①在内存中创建一个新的空对象②让this指向这个新的对象③执行构造函数里面的代码，给这个新的对象添加属性和方法④返回这个新对象（所以构造函数不用return）
+
+# 遍历对象佛for  in
+for(变量in对象){
+
+}
+eg：
+for (var k in obj){
+   console.log(k);//k 变量输出  得到的是 属性名
+   console.log(obj[k]);//obj[k]得到的是属性值
+}
+用for in 遍历习惯用k 或者key
 
 # 变量、属性、函数、方法的区别
 ## 变量和属性相同的地方是：它们都是用来存储数据的
@@ -216,3 +261,7 @@ c:调用对象的方法 sayHi  对象名.方法名()  obj.sayHi()  千万记得�
 ## 函数与方法的不同：
 函数-单独声明  并且调用的  函数名（）  单独存在
 方法-在对象里面  调用的时候  对象名.方法（）
+
+
+
+# 
