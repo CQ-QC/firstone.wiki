@@ -264,4 +264,97 @@ for (var k in obj){
 
 
 
-# 
+# 内置对象：JS语言自带的一些对象，供开发者使用，并提供一些常用的或者最基本的必要的功能（属性和法方法）
+# 查文档MDN的方法：①功能②参数③返回值④写demo测试
+# Math对象：数学对象，不是构造函数，不需要new来调用，直接使用属性和方法就行  Math.PI  Math.max()  绝对值Math.abs() 取整 ①往下取：Math.floor() ②往上取Math.ceil () ③四舍五入Math.round()  .5特殊  往大了取
+## 随机数方法  random() 功能：返回一个随机的小数  0 <=x <1
+
+# Date() 式构造函数  必须用new
+var date=new Date();①没有参数，返回系统当前时间②参数  数字型2019，10，01或者是 **字符串型** ‘2019-10-1 8：8：8'
+## 日期格式化  获取当前年:getFullYear()  返回月份，小一个月 要加一getMonth()+1  返回几号getDate()  返回周几 周一为1，周六为6，周日为0，getDay()  返回时：getHours()  返回分：getMinutes()  返回秒：getSeconds()
+## 获得总毫秒数(时间戳)距离1970年1月1号①valueOf()/getTime()②最常用的+new Date() 括号为空，不为空③Date.now()
+
+## 倒计时案例
+核心算法：①截止时间-现在时间=剩余时间，即倒计时，但是不能用时分秒相减②用时间戳做，截至时间的时间戳-现在时间的时间戳=中间间隔的时间戳③将中间隔的时间戳的毫秒数换算成天，时，分，秒![](https://s1.ax1x.com/2020/06/07/t2xvpq.png)
+
+function countDown(time){
+   var nowTime=+new Date();//返回当前时间总的毫秒数
+   var inputTime=+new Date(time);//返回用户输入时间总的毫秒数
+   var times=(inputTime-nowTime)/1000;毫秒除以1000换算成剩余时间总的秒数
+   var d=parseInt(times/60/60/24);//天
+   d=d<10?'0'+d:d;
+   var h=parseInt(times/60/60%24);//时
+   h=h<10?'0'+h:h;
+   var m=parseInt(times/60%60);//分
+   m=m<10?'0'+m:m;
+   var s=parseInt(times%60);//当前秒
+   s=s<10?'0'+s:s;
+   return d+'天'+h+'时'+m+'分'+s+'秒';
+}
+console.log(countDown('2019-5-1 18:00:00'));
+
+# 数组
+
+## 创建数组的两种方式①利用数组字面量 var arr=[];②利用 new Array()  var arr1=new Array()
+
+## 检测是否为数组①运算符instanceof   arr instanceof Array  ②Array.isArray()
+
+
+## 添加删除数组元素的方法
+1.push() 在数组的末尾 添加一个或多个数组元素   
+var arr=[1,2,3];
+arr.push(4,'字符串')
+①push 可以给数组追加新的元素
+②push()参数直接写 数组元素就可以
+③返回值为新数组的长度
+④原数组也会有相应的变化
+2.unshift  在数组的开头 添加一个或多个数组元素
+3.pop() 可以删除数组的最后一个元素，返回值为所删除的元素
+4.shift() 删除数组里面第一个元素，返回值为所删除的元素
+
+案例：筛选数组，工资数组，[1500,1200,2000,2100,1800],工资超过2000的删除，剩下的放到新数组里
+var arr=[1500,1200,2000,2100,1800];
+var newArr=[];
+for(var i=0,i<arr.length;i++){
+  if(arr[i]<2000){
+    //newArr[newArr.length]=arr[i];
+    newArr.push(arr[i]);
+}
+}
+console.log(newArr);
+
+## 数组排序
+1.翻转数组 reverse
+var arr=['pink','red','blue'];
+arr.reverse();
+console.log(arr);
+2.数组排序（冒泡排序）sort()
+var arr=[13,4,77,1,7];
+arr.sort(function(a,b){
+   return a-b;//升序
+   return a-b;//降序
+});
+console.log(arr);
+
+## 数组索引（返回数组索引号）的方法
+1.indexOf(数组元素)，如果数组元素在数组里面重复出现，只返回第一个满足条件的索引号，如果没有，则返回-1
+2.lastindexOf(),从后边开始查找，索引号顺序不变
+
+案例：数组去重（重点案例）
+一个数组里面['c','a','z','a','x','a','x','c','b'],要求去除数组里面重复的元素
+①目标：把旧数组里面不重复的元素选取出来放到新数组中，重复的元素只保留一个，放到新数组中去重
+②核心原理：遍历旧数组，拿着旧数组元素去查询新数组，如果该元素在新数组里面没有，就添加到新数组，否则不添加
+③怎么知道元素是否存在？利用新数组。indexOf(数组元素)，如果返回的是-1就是新数组里面没有
+
+function unique(arr){
+   var newArr=[];
+   for(var i=0,i<arr.length,i++){
+      if(newArr.indexOf(arr[i])===-1){
+         newArr.push(arr[i]);
+}
+}
+return newArr;
+}
+var demo=unique(['c','a','z','a','x','a','x','c','b']);
+console.log(demo);
+
