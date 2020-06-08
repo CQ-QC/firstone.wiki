@@ -358,3 +358,95 @@ return newArr;
 var demo=unique(['c','a','z','a','x','a','x','c','b']);
 console.log(demo);
 
+## 数组转换为字符串
+1.toString()将数组转换为字符串
+var arr=[1,2,3];
+console.log(arr.toString());//结果：1,2,3
+2.join(分隔符)  分隔符：-/&/
+var arr1=['green','blue','pink'];
+console.log(arr1.join('-'));//结果：green-blue-pink
+
+## concat()
+## slice()
+## splice()
+
+# 字符串
+## 基本包装类型：将简单数据类型包装成复杂数据类型
+## 字符串不可变：看起来变了，其实只是地址变了，新开辟了一个内存空间
+## indexOf('要查找的元素',起始位置)
+
+案例：查找字符串'abcoefoxyozzopp'中所有o出现的位置以及次数
+①核心算法：先查找第一个o出现的位置
+②然后只要indexOf返回的结果不是-1，就继续往后查找
+③因为indexOf只能查找到第一个出现的元素的位置，所以后面的查找，利用上一个查找到的索引+1作为其实位置继续查找就可以了
+
+var str="abcoefoxyozzopp";
+var index=str.indexOf('o');
+var num=0;
+while(index!=-1){
+   console.log(index);
+   num++;
+   index=str.indexOf('o',index+1);
+}
+console.log('o出现的次数是：'+num)；
+
+## 根据位置返回字符
+1.charAt(index)根据位置返回字符
+var str='andy';
+console.log(str.charAt(3));//结果为y
+2.charCodeAt(index)  返回值为所在位置的ASCII值，目的：判断用户按了哪个键
+3.str[index]  HTML5支持
+
+案例：判断一个字符串'abcoefoxyozzopp'中出现次数最多的字符，并统计其次数
+
+①核心算法：利用charAt()遍历这个字符串
+②把每个字符都存储给对象，如果对象没有该属性，就为1，如果存在了就+1
+③遍历对象，得到最大值和该字符
+1.得到每个元素的个数
+var str='abcoefoxyozzopp'; 
+var o={};//给一个空对象
+for(var i=0;i<str.length;i++){
+   var chars=str.charAt(i);//chars是字符串的每一个字符
+   if(o[chars]){//o[chars]得到的是属性值，判断o里面是否存在这个属性
+     o[chars]++；//存在就叠加，得到每个元素的个数
+}else{
+     o[chars]=1；//一开始里面不存在的话，判断就
+给个1}
+}
+console.log(o);
+2.遍历对象
+var max=0;
+var ch='';
+for(k in o){
+     //k得到的是属性名
+     //o[k]得到的是属性值
+     if(o[k]>max){
+        max=o[k];
+        ch=k;
+}
+}
+console.log(max);//得到最大的次数
+console.log('最多的字符是：'+ch)；//得到最大次数的属性k
+
+## 字符串的操作方法
+concat()连接上两个或者多个字符串，等效于+
+substr('截取的起始位置','截取几个字符')
+slice()
+substring()
+
+## 替换字符串replace('被替换的字符','替换成的字符')
+只是替换第一个字符
+替换所有的方法：'abcoefoxyozzopp'
+var str='abcoefoxyozzopp'；
+while(str.indexOf('o')!=-1){
+   str=str.replace('o','*');
+}
+console.log(str)
+## 字符转换为数组 split('分隔符')//分隔符取决于字符串是用什么符号分隔开的
+join是把数组转换为字符串
+var str='red,pink,blue';
+console.log(str.split(','));
+
+## toUpperCase()转换大写/toLowerCase()转换小写
+
+# 
