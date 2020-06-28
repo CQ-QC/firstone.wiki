@@ -10,3 +10,13 @@ JS引擎：也称为JS解释器，用来读取并执行
 # ①行内：直接写到元素内部②*内嵌式：<script> </script> ③外部js：<script src="my.js"></script>
 # 注释：①单行注释//  快捷键：ctrl+/②多行注释：/*  */  快捷键：shift+alt+a③vscode修改快捷键：ctrl+shift+/
 # js输入输出语句：①让用户输入prompt() ②弹出警示框alert() ③控制台输出，给程序员测试用的console.log()  F12键
+# 变量：用来存储数据的容器  变量的本质是在内存中申请一个用来存储数据的空间  通过名字找到相应的内存
+# 变量的使用：①声明（var=variable） var age;②赋值 age=18;③输出 console.log(age);  
+# 变量的初始化:声明变量并赋值  var myname='陈QQ';console.log(myname);
+# 变量的数据类型：①节省内存空间②js的数据类型只有在程序运行中，根据等号右边数据类型决定③数据类型可变
+# 简单数据类型：Number数值型(Js中 前面是0就是八进制/是0x就是十六进制 Number.MAX_VALUE/Number.MIX_VALUE/Infinity无穷大 NaN not a number /isNaN()判断是否为数字)/String字符串型（length/+字符串的拼接）/布尔型boolean/Undefined/Null
+# 检测数据类型 typeof    prompt取过来的数据类型为字符串
+# 字面量
+# 数据类型的转换
+## 转换为字符串：①.toString()②String()③加号拼接字符串(隐式转换)：+'';
+## 转换为数字型：①parseInt();只能整数，不进位，去单位②parseFloat()；可以小数，去单位③Number()④隐式转换 - * /
