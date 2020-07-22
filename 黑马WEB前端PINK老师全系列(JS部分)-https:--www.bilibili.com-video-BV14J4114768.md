@@ -204,6 +204,10 @@ var obj={
 a:对象名.属性名 的方式 console.log(obj.uname)
 b:对象名['属性名']  console.log（obj['sex']）
 c:调用对象的方法 sayHi  对象名.方法名()  obj.sayHi()  千万记得小括号
+ 
+“变量”和“属性”的区别：①变量：单独声明并赋值 使用的时候直接写变量名 单独存在    ②属性：在对象里面的  不需要声明  使用的时候必须要调用  即：对象.属性
+“函数”和“方法”的区别：①函数是单独声明并调用的 ②方法在对象里面  调用也要用到对象名
+
 
 ②利用new Object创建对象
 var obj = new Object();
@@ -216,12 +220,15 @@ obj.sayHi=function(){
 a：利用 = 赋值的方法  添加对象的属性和方法
 b：每个属性和方法之间用 ； 结束
 c:调用 console.log(obj.uname)/console.log(obj[''sex'])/obj.sayHi()
-③利用构造函数创建对象:因为前面来个那种方式一次只能创建一个对象，如果想要很多的属性和方法是大量相同的话，只能可以利用函数的方法 重复这些相同的代码，把这个函数称为构造函数，因为这个函数里面封装的是对象，而不是普通的代码，它就是把我们对象里面一些相同的属性和方法抽象出来封装到函数里面
+
+③利用构造函数创建对象:因为前面两个那种方式一次只能创建一个对象，如果想要很多的属性和方法是大量相同的话，只能可以利用函数的方法 重复这些相同的代码，把这个函数称为构造函数，因为这个函数里面封装的是对象，而不是普通的代码，它就是把我们对象里面一些相同的属性和方法抽象出来封装到函数里面
+
+创建-->
 function 构造函数名（）{
    this.属性=值；
    this.方法=function(){}
 }
-new 构造函数名（）；
+调用-->  new 构造函数名（）；
 eg：
 function Star(uname,age,sex){
     this.uname=uname;
@@ -263,16 +270,30 @@ for (var k in obj){
 方法-在对象里面  调用的时候  对象名.方法（）
 
 
-
+JavaScript中的对象分为3种：自定义对象/内置对象/浏览器对象
 # 内置对象：JS语言自带的一些对象，供开发者使用，并提供一些常用的或者最基本的必要的功能（属性和法方法）
 # 查文档MDN的方法：①功能②参数③返回值④写demo测试
 # Math对象：数学对象，不是构造函数，不需要new来调用，直接使用属性和方法就行  Math.PI  Math.max()  绝对值Math.abs() 取整 ①往下取：Math.floor() ②往上取Math.ceil () ③四舍五入Math.round()  .5特殊  往大了取
 ## 随机数方法  random() 功能：返回一个随机的小数  0 <=x <1
 
 # Date() 式构造函数  必须用new
-var date=new Date();①没有参数，返回系统当前时间②参数  数字型2019，10，01或者是 **字符串型** ‘2019-10-1 8：8：8'
-## 日期格式化  获取当前年:getFullYear()  返回月份，小一个月 要加一getMonth()+1  返回几号getDate()  返回周几 周一为1，周六为6，周日为0，getDay()  返回时：getHours()  返回分：getMinutes()  返回秒：getSeconds()
-## 获得总毫秒数(时间戳)距离1970年1月1号①valueOf()/getTime()②最常用的+new Date() 括号为空，不为空③Date.now()
+var date=new Date();①没有参数，返回系统当前时间②参数  数字型2019，10，01或者是 **字符串型** ‘2019-10-1 8：8：8'  返回的就是输入的时间
+## 日期格式化  获取当前年:date.getFullYear()  返回月份，小一个月 要加一getMonth()+1  返回几号date.getDate()  返回周几 周一为1，周六为6，周日为0，date.getDay()  返回时：date.getHours()  返回分：date.getMinutes()  返回秒：date.getSeconds()
+## 获得总毫秒数(时间戳)距离1970年1月1号
+①valueOf()/getTime()
+date.valueOf():意思是现在的时间 距离1970年1月1号 总的毫秒数
+date.getTime():意思是现在的时间 距离1970年1月1号 总的毫秒数
+②最常用的+new Date() 括号为空，不为空
+③Date.now()  H5新增的
+
+例子：写一个当前日期，比如2020年7月21日星期三
+var date=new Date();
+var year=date.getFullYear();
+var month=date.getMonth()+1;
+var dates=date.getDate();
+var arr=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+var day=arr[date.getDay()];
+console.log('今天是: ' + year + '年' + month + '月' + dates + '日' + day)；
 
 ## 倒计时案例
 核心算法：①截止时间-现在时间=剩余时间，即倒计时，但是不能用时分秒相减②用时间戳做，截至时间的时间戳-现在时间的时间戳=中间间隔的时间戳③将中间隔的时间戳的毫秒数换算成天，时，分，秒![](https://s1.ax1x.com/2020/06/07/t2xvpq.png)
@@ -292,6 +313,18 @@ function countDown(time){
    return d+'天'+h+'时'+m+'分'+s+'秒';
 }
 console.log(countDown('2019-5-1 18:00:00'));
+
+例子：封装一个函数返回当前的时分秒 格式 08：08：08
+function getTimer(){
+   var time=new Date();
+   var h = time.getHours();
+   h = h < 10 ? '0' + h : h;
+   var m = time.getMinutes();
+   m = m < 10 ? '0' + m : m;
+   var s = time.getSeconds();
+   s = s < 10 ? '0' + s : s;
+   return h + ':' + m + ':' + s;
+}
 
 # 数组
 
@@ -332,7 +365,7 @@ console.log(arr);
 var arr=[13,4,77,1,7];
 arr.sort(function(a,b){
    return a-b;//升序
-   return a-b;//降序
+   return b-a;//降序
 });
 console.log(arr);
 
@@ -373,7 +406,7 @@ console.log(arr1.join('-'));//结果：green-blue-pink
 # 字符串
 ## 基本包装类型：将简单数据类型包装成复杂数据类型
 ## 字符串不可变：看起来变了，其实只是地址变了，新开辟了一个内存空间
-## indexOf('要查找的元素',起始位置)
+## 根据字符返回位置：indexOf('要查找的元素',[起始位置])
 
 案例：查找字符串'abcoefoxyozzopp'中所有o出现的位置以及次数
 ①核心算法：先查找第一个o出现的位置
@@ -406,12 +439,11 @@ console.log(str.charAt(3));//结果为y
 var str='abcoefoxyozzopp'; 
 var o={};//给一个空对象
 for(var i=0;i<str.length;i++){
-   var chars=str.charAt(i);//chars是字符串的每一个字符
-   if(o[chars]){//o[chars]得到的是属性值，判断o里面是否存在这个属性
-     o[chars]++；//存在就叠加，得到每个元素的个数
+   var chars=str.charAt(i);     //chars是字符串的每一个字符
+   if(o[chars]){          //o[chars]得到的是属性值，判断o里面是否存在这个属性
+     o[chars]++；         //存在就叠加，得到每个元素的个数
 }else{
-     o[chars]=1；//一开始里面不存在的话，判断就
-给个1}
+     o[chars]=1；         //一开始里面不存在的话，判断就给个1}
 }
 console.log(o);
 2.遍历对象
@@ -458,3 +490,13 @@ string number boolean undefined null(返回的是一个空对象 object) 如果�
 # 堆/栈
 ## 栈：简单数据类型存放在栈里，里面直接开辟数据空间，存储的是值
 ## 堆：复杂数据类型存放在堆里，首先在栈里存放地址（十六进制），然后地址指向堆里面的数据
+
+
+# Web APIs
+①与JavaScript 语法阶段的关联性  ②什么是API ③什么是Web API
+
+## JS的组成：[ECMAScript]+[DOM页面文档对象模型+BOM浏览器对象模型]  [ECMAScript]就是JavaScript   [DOM+BOM]就是Web APIs
+JavaScript阶段学的是基础的语法 为后面的课程做准备  
+Web APIs 是JavaScript的应用  主要学习页面的交互 
+
+## DOM 
