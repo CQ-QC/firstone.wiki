@@ -499,4 +499,28 @@ string number boolean undefined null(返回的是一个空对象 object) 如果�
 JavaScript阶段学的是基础的语法 为后面的课程做准备  
 Web APIs 是JavaScript的应用  主要学习页面的交互 
 
-## DOM 
+# DOM
+## DOM简介：文档对象模型（Document ObjectModel,简称DOM），是W3C阻止推荐的处理可扩展标记语言（HTML或者XML）的标准编程接口，可以改变网页的内容，结构和样式
+## DOM树
+文档：一个页面就是一个文档，DOM中使用document表示
+元素：页面中的所有标签都是元素，DOM中使用element表示
+节点：网页中的所有内容都是节点（标签、属性、文本、注释等），DOM中使用node表示
+DOM把以上内容都看作是对象
+## 如何获取网页元素：
+①根据ID获取
+document.getElementBYId('id名')  参数是大小写敏感的字符串 返回的是一个元素对象
+console.dir() 打印的是我们返回元素的对象 更好的查看里面的属性和方法
+②根据标签名获取
+使用getElementsByTagName()方法可以返回带有指定标签名的对象的集合 返回的是获取过来的元素对象的集合 以伪数组的形式（有长度，有索引号）存储的  eg：console.log(lis[0]); 
+如果要依次打印所有的元素对象 则要遍历   得到的元素对象是动态的
+element.getElementsByTagName() 可以得到这个元素里面的某些标签
+doucument.getElementsByClassName('类名'); 根据类名获取某些元素的集合
+③通过HTML5新增的方法获取
+doucument.querySelector('选择器');返回指定选择器的第一个元素对象 切记选择器要加符号
+doucument.querySelectorAll('选择器');返回指定选择器的所有的元素
+eg：doucument.querySelector('.box');/doucument.querySelector('#nav');/doucument.querySelector('li');
+④特殊元素获取（body/html）
+document.body;
+document.documentElement;
+
+
