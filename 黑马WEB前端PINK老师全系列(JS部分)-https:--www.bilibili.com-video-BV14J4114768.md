@@ -523,4 +523,75 @@ eg：doucument.querySelector('.box');/doucument.querySelector('#nav');/doucument
 document.body;
 document.documentElement;
 
+## 事件基础：触发响应的机制
+//点击一个按钮，弹出对话框
+1.事件是有三部分组成：  事件源  事件类型  事件处理程序   我们也称为事件三要素
+①事件源  事件被触发的对象  谁  按钮
+var btn=document.getElementById('btn');
+②事件类型  如何触发  什么事件  比如鼠标点击(onclick) 还是鼠标经过  还是键盘按下
+③事件处理程序  通过一个函数赋值的方式 完成
+btn.onclick = function(){
+   alert('点秋香')；
+} 
+
+执行时间的步骤
+①获取事件源
+②注册事件（绑定事件） 鼠标点击左键onclick  鼠标经过触发onmouseover  鼠标离开触发onmouseout  获得鼠标焦点触发onfocus  失去鼠标焦点触发onblur  鼠标移动触发onmousemove  鼠标弹起触发onmouseup  鼠标按下触发onmousedown
+③添加事件处理程序（采取函数赋值形式）
+
+## 操作元素
+改变元素的内容
+element.innerText = 不识别html标签  非标准  去除空格和换行
+element.innerHtml = 识别html标签 W3C标准  保留空格和换行
+元素可以不用添加事件 直接获取赋值 
+src、href/id、alt、title 
+
+案例：分时显示不同的图片，显示不同的问候语
+思路①根据系统不同时间来判断的，所以需要用到日期内置对象对象
+②利用多分支语句来设置不同的图片
+③需要一个图片，并且根据时间修改图片，就需要用到操作元素SRC属性
+④需要一个div元素  显示不同的问候语，修改元素内容即可
+
+<img src='images/s.gif' alt="">
+<div>上午好</div>
+<script>
+   ①获取元素
+   var img = document.getselector('img');
+   var div = document.getselector('div');
+   ②得到当前的小时数
+   var date = new Date();  内置对象
+   var h = date.getHours();
+   ③判断小时数 改变图片和文字信息
+   if(h < 12){
+       img.src='images/s.gif';
+       div.innerHtml = '亲，上午好，好好写代码'
+}else if(h < 18 ){
+        img.src='images/x.gif';
+        div.innerHtml = '亲，下午好，好好写代码'
+}else{
+        img.src='images/wan.gif';
+        div.innerHtml = '亲，晚午好，好好写代码'       
+}
+</script>
+
+
+表单元素的属性操作：type、value、cheaked、selected、disabled 
+<button>按钮</button>
+<input type="text" value="输入内容"></input>
+<script>
+   ①获取元素
+   var btn = document.querySelector('button');
+   var input = document.querySelector('input');
+   ②注册事件  处理程序
+   btn.onclick = function(){
+       input.value = '被点击了';
+   如果想要某个表单被禁用  不能点击(disabled)
+   btn.disabled = true;/this.disabled = true;(this指向的是事件函数的调用者)
+}
+</script>
+
+案例：仿京东显示密码 点击按钮将密码框切换为文本框，并且可以查看密码明文
+①核心思路：点击眼睛按钮 把密码框类型更改为文本框 就可以看见里面的密码 
+②一个按钮两个状态  点击一次 切换为文本框  继续点击一次切换为密码框
+③算法：利用一个flag变量  来判断flag的值  如果是1 就切换为文本框 flag设置为0 如果是0 就切换为密码框  flag设置为1
 
