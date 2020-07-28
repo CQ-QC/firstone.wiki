@@ -575,7 +575,7 @@ src、href/id、alt、title
 </script>
 
 
-表单元素的属性操作：type、value、cheaked、selected、disabled 
+## 表单元素的属性操作：type、value、cheaked、selected、disabled 
 <button>按钮</button>
 <input type="text" value="输入内容"></input>
 <script>
@@ -593,5 +593,175 @@ src、href/id、alt、title
 案例：仿京东显示密码 点击按钮将密码框切换为文本框，并且可以查看密码明文
 ①核心思路：点击眼睛按钮 把密码框类型更改为文本框 就可以看见里面的密码 
 ②一个按钮两个状态  点击一次 切换为文本框  继续点击一次切换为密码框
-③算法：利用一个flag变量  来判断flag的值  如果是1 就切换为文本框 flag设置为0 如果是0 就切换为密码框  flag设置为1
+③算法：利用一个flag变量  来判断flag的值  如果是1 就切换为文本框 flag设置为0 如果是0 就切换为密码框  flag设置为1 
 
+以后遇到按钮点多次变化的时候 都用flag变量控制
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        position: relative;
+        width: 400px;
+        border-bottom: 1px solid #ccc;
+        margin: 100px auto;
+      }
+      .box input {
+        width: 370px;
+        height: 30px;
+        border: 0;
+        outline: none;
+      }
+      .box img {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <label for="">
+        <img src="images/closeeyes.png" alt="" id="eye" />
+      </label>
+      <input type="password" name="" id="pwd" />
+    </div>
+    <script>
+      //1.获取元素
+      var eye = document.getElementById("eye");
+      var pwd = document.getElementById("pwd");
+      //2.注册事件 处理程序
+      var flag = 0;
+      eye.onclick = function () {
+        if (flag == 0) {
+          pwd.type = "text";
+          eye.src = "images/openeyes.png";
+          flag = 1;
+        } else {
+          pwd.type = "password";
+          eye.src = "images/closeeyes.png";
+          flag = 0;
+        }
+      };
+    </script>
+  </body>
+</html>
+
+## 样式属性操作：通过JS修改元素的大小、颜色、位置等样式
+1.element.style  行内样式操作
+①JS里面的样式采取驼峰命名法 比如：fontSize、backgroundColor
+②JS修改style样式操作，产生的是行内样式 css权重比较高
+2.element.className 类样式操作
+
+
+案例：淘宝点击关闭二维码 当鼠标点击二维码关闭按钮的时候 则关闭整个二维码
+核心思路：①利用样式的显示和隐藏完成 display:none;隐藏元素 display:block；显示元素而②点击按钮  让这个二维码隐藏起来即可
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        position: relative;
+        width: 74px;
+        height: 88px;
+        border: 1px solid #ccc;
+        margin: 100px auto;
+        font-size: 12px;
+        text-align: center;
+        color: #f40;
+      }
+      .box img {
+        width: 60px;
+        margin-top: 5px;
+      }
+      .close-btn {
+        position: absolute;
+        top: -1px;
+        left: -16px;
+        width: 14px;
+        height: 14px;
+        border: 1px solid #ccc;
+        line-height: 14px;
+        font-family: Arial, Helvetica, sans-serif;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      淘宝二维码
+      <img src="images/taobao.png" alt="" />
+      <i class="close-btn">x</i>
+    </div>
+    <script>
+      var btn = document.querySelector(".close-btn");
+      var box = document.querySelector(".box");
+      btn.onclick = function () {
+        box.style.display = "none";
+      };
+    </script>
+  </body>
+</html>
+
+
+案例：循环精灵背景 可以利用for循环设置一组元素的精灵背景图
+①首先精灵图图片排列有规律
+②核心思路：利用for循环 修改精灵图片的背景位置 background-position
+③剩下就是考验你的数学功底
+④让循环里面的i索引号*44 就是每个图片的y坐标
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        width: 250px;
+        margin: 100px auto;
+      }
+      .box li {
+        float: left;
+        width: 24px;
+        height: 24px;
+        background-color: pink;
+        margin: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <ul>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ul>
+    </div>
+    <script>
+      var lis = document.querySelectorAll("li");
+      for (var i = 0; i < lis.length; i++) {
+        var index = i * 44;
+        lis[i].style.backgroungPosition = "0 -" + index + "px";
+        //0为横坐标； -'+ index +'px是纵坐标
+      }
+    </script>
+  </body>
+</html>
