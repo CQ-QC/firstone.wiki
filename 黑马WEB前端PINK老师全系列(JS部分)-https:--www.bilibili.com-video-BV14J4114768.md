@@ -657,7 +657,10 @@ src、href/id、alt、title
 ①JS里面的样式采取驼峰命名法 比如：fontSize、backgroundColor
 ②JS修改style样式操作，产生的是行内样式 css权重比较高
 2.element.className 类样式操作
-
+①如果样式比较多，可以采用操作类名方式来更改元素样式
+②class因为是个保留字，因此使用className来操作元素类名属性
+③className会直接更改元素的类名，会覆盖原有的类名
+④如果想要保留原来的类名，把原有类名一起写上，中间加一个空格（多类名选择器）
 
 案例：淘宝点击关闭二维码 当鼠标点击二维码关闭按钮的时候 则关闭整个二维码
 核心思路：①利用样式的显示和隐藏完成 display:none;隐藏元素 display:block；显示元素而②点击按钮  让这个二维码隐藏起来即可
@@ -765,3 +768,58 @@ src、href/id、alt、title
     </script>
   </body>
 </html>
+
+
+案例：显示/隐藏文本框里面的内容
+当鼠标点击文本框时，里面的默认文字隐藏，当鼠标离开文本框时，里面的文字显示
+
+分析：①首先表单需要两个新事件，获得焦点onfocus 失去焦点onblur
+②如果获得了焦点，判断表单内容是否为默认文字，如果是默认文字，就清空表单内容
+③如果失去焦点，判断表单内容时候为空，如果为空，则表单内容恢复为默认文字
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      input {
+        color: #999;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="text" value="手机" />
+    <script>
+      var text = document.querySelector("input");
+      text.onfocus = function () {
+        if (this.value === "手机") {
+          this.value = "";
+        }
+        //获得焦点，需要把文本框输入的文字变黑
+        this.style.color = "#333";
+      };
+      text.onblur = function () {
+        if (this.value === "") {
+          this.value = "手机";
+        }
+        //失去焦点，需要把文本框输入的文字变灰
+        this.style.color = "#999";
+      };
+    </script>
+  </body>
+</html>
+
+注：如果要修改的样式比较少或者功能简单的时候，使用element.style获得来修改元素样式，如果样式比较多，功能比较复杂，就用类名element.className来操作
+在style里面写好 变化后的样式.change
+再让当前元素的类名改为change
+this.className = 'change';
+
+
+案例：密码框格式提示错误信息
+如果用户离开密码框，里面输入的个数不是6~16，则提示错误信息，否则提示正确信息
+
+案例分析：①首先判断的事件是表单失去焦点onblur
+②如果输入正确，则提示正确的信息，颜色为绿色小图标变化
+③如果输入不是6~16位 则提示错误信息 颜色为红色小图标变化
+④因为里面变化样式比较多，我们采用className样式修改
