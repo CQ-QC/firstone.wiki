@@ -823,3 +823,329 @@ this.className = 'change';
 ②如果输入正确，则提示正确的信息，颜色为绿色小图标变化
 ③如果输入不是6~16位 则提示错误信息 颜色为红色小图标变化
 ④因为里面变化样式比较多，我们采用className样式修改
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      div {
+        width: 600px;
+        margin: 100px auto;
+      }
+      .message {
+        display: inline-block;
+        font-size: 12px;
+        color: #999;
+        background: url(images/mess.png) no-repeat left center;
+        padding-left: 20px;
+      }
+      .wrong {
+        color: red;
+        background-image: url(images/wrong.png);
+      }
+      .right {
+        color: green;
+        background-image: url(images/right.png);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register">
+      <input type="password" class="ipt" />
+      <p class="message">请输入6~16位密码</p>
+    </div>
+    <script>
+      var ipt = document.querySelector(".ipt");
+      var message = document.querySelector(".message");
+      ipt.onblur = function () {
+        //根据表单里面值得长度判断，ipt.value.length
+        if (this.value.length < 6 || this.value.length > 16) {
+          message.claaName = "message wrong";
+          message.innerHTML = "您输入的位数不对要求6~16位";
+        } else {
+          message.claaName = "message right";
+          message.innerHTML = "您输入的正确";
+        }
+      };
+    </script>
+  </body>
+</html>
+
+排他思想：如果有同一组元素，我们想要某一元素实现某种样式，需要用到循环的排他思想算法①所有元素全部清楚样式（干掉其他人）②给当前元素设置样式（留下我自己）③注意顺序不能颠倒，首先干掉其他人，再设置自己
+案例：多按钮点击事件
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button>按钮1</button>
+    <button>按钮2</button>
+    <button>按钮3</button>
+    <button>按钮4</button>
+    <button>按钮5</button>
+    <script>
+      //获取所有按钮元素
+      var btns = document.getElementsByTagName("button");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].onclick = function () {
+          //①我们先把所有的按钮背景颜色去掉
+          for (i = 0; i < btns.length; i++) {
+            btns[i].style.backgroundColor = "";
+          }
+          //②然后再让当前的被点击元素背景色改为粉色
+          this.style.backgroundColor = "pink";
+        };
+      }
+    </script>
+  </body>
+</html>
+
+案例：百度换肤
+案例分析：①这个案例练习的是给一组元素注册事件②给4个小图片利用循环注册点击事件③当我们点击了这个图片，让我们页面背景改成当前的图片④核心算法：把当前图片的src路径取过来，给body做为背景即可
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: url(images/i.jpg) no-repeat center top;
+      }
+      li {
+        list-style: none;
+      }
+      .baidu {
+        overflow: hidden;
+        margin: 100px auto;
+        background-color: #fff;
+        width: 410px;
+        padding-top: 3px;
+      }
+      .baidu img {
+        width: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <ul class="baidu">
+      <li><img src="images/1.jpg" /></li>
+      <li><img src="images/2.jpg" /></li>
+      <li><img src="images/3.jpg" /></li>
+      <li><img src="images/4.jpg" /></li>
+    </ul>
+    <script>
+      var imgs = document.querySelector(".baidu").querySelectorAll("img");
+      for (var i = 0; i < imges.length; i++) {
+        imgs[i].onclick = function () {
+          document.body.style.backgroungImage = "url(" + this.src + ")";
+        };
+      }
+    </script>
+  </body>
+</html>
+
+案例：表格隔行变色
+案例分析：①用到新的鼠标事件 鼠标经过onmouseover 鼠标离开 onmouseout②核心思路：鼠标经过tr行，当前的行便背景颜色，鼠标离开去掉当前行的背景颜色③注意：第一行（thead里面的行）不需要变颜色，因此我们获取的是tbody里面的行
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        width: 800px;
+        margin: 100px anto;
+        text-align: center;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      thead tr {
+        height: 30px;
+        background-color: skyblue;
+      }
+      tbody tr {
+        height: 30px;
+      }
+      tbody td {
+        border-bottom: 1px solid #d7d7d7;
+        font-size: 12px;
+        color: blue;
+      }
+      .bg {
+        background-color: pink;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <tr>
+          <th>代码</th>
+          <th>名称</th>
+          <th>最新公布净值</th>
+          <th>累计净值</th>
+          <th>前单位净值</th>
+          <th>净值增长率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>003526</td>
+          <td>浓荫金穗3个月定期开放债券</td>
+          <td>1.075</td>
+          <td>1.079</td>
+          <td>1.074</td>
+          <td>+0.047%</td>
+        </tr>
+        <tr>
+          <td>003526</td>
+          <td>浓荫金穗3个月定期开放债券</td>
+          <td>1.075</td>
+          <td>1.079</td>
+          <td>1.074</td>
+          <td>+0.047%</td>
+        </tr>
+        <tr>
+          <td>003526</td>
+          <td>浓荫金穗3个月定期开放债券</td>
+          <td>1.075</td>
+          <td>1.079</td>
+          <td>1.074</td>
+          <td>+0.047%</td>
+        </tr>
+        <tr>
+          <td>003526</td>
+          <td>浓荫金穗3个月定期开放债券</td>
+          <td>1.075</td>
+          <td>1.079</td>
+          <td>1.074</td>
+          <td>+0.047%</td>
+        </tr>
+        <tr>
+          <td>003526</td>
+          <td>浓荫金穗3个月定期开放债券</td>
+          <td>1.075</td>
+          <td>1.079</td>
+          <td>1.074</td>
+          <td>+0.047%</td>
+        </tr>
+        <tr>
+          <td>003526</td>
+          <td>浓荫金穗3个月定期开放债券</td>
+          <td>1.075</td>
+          <td>1.079</td>
+          <td>1.074</td>
+          <td>+0.047%</td>
+        </tr>
+      </tbody>
+    </table>
+    <script>
+      //获取元素  获取的是tbody里面所有的行
+      var trs = document.querySelector("tbody").querySelectorAll("tr");
+      //利用循环注册事件
+      for (i = 0; i < trs.length; i++) {
+        trs[i].onmouseover = function () {
+          this.className = "bg";
+        };
+        trs[i].onmouseout = function () {
+          this.className = "";
+        };
+      }
+    </script>
+  </body>
+</html>
+
+案例：表单全选取消全选案例
+业务需求：①点击上面全选复选框，下面所有的复选框都选中（全选）②再次点击全选复选框，下面所有的复选框都不选中（取消全选）③如果小面复选框全部选中，上面的全选按钮就自动选中④如果下面的复选框有一个没有选中，上面的全选按钮就不选中⑤所有的复选框一开始默认都是没选中状态
+案例分析：①全选和取消全选的做法：让下面所有复选框的cheaked属性（选中状态） 跟随上面的全选按钮来走即可②下面复选框需要全部选中，上面全选才能选中做法：给下面所有复选框都绑定点击事件，每次点击，都要循环查看下面的所有复选框是否有没选中的，如果有一个没选中的，上面的全选就不变选中
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <input type="checkbox" id="j_cbAll" />
+            </th>
+            <th>商品</th>
+            <th>价钱</th>
+          </tr>
+        </thead>
+        <tbody id="j_tb">
+          <tr>
+            <td>
+              <input type="checkbox" />
+            </td>
+            <td>ipone8</td>
+            <td>8000</td>
+          </tr>
+          <tr>
+            <td>
+              <input type="checkbox" />
+            </td>
+            <td>ipone8</td>
+            <td>8000</td>
+          </tr>
+          <tr>
+            <td>
+              <input type="checkbox" />
+            </td>
+            <td>ipone8</td>
+            <td>8000</td>
+          </tr>
+          <tr>
+            <td>
+              <input type="checkbox" />
+            </td>
+            <td>ipone8</td>
+            <td>8000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <script>
+      //：①全选和取消全选的做法：让下面所有复选框的cheaked属性（选中状态） 跟随上面的全选按钮来走即可
+      var j_cbAll = document.getElementById("j_cbAll"); //上面的全选按钮
+      var j_tbs = document.getElementById("j_tb").getElementsByTagName("input"); //下面的所有复选框
+      //注册事件
+      j_cbAll.onclick = function () {
+        //this.checked它可以得到当前复选框的选中状态，如果是true就是选中，如果是false就是没选中
+        for (var i = 0; i < j_tbs.length; i++) {
+          j_tbs[i].checked = this.checked;
+        }
+      };
+      //②下面复选框需要全部选中，上面全选才能选中做法：给下面所有复选框都绑定点击事件，
+      for (var i = 0; i < j_tbs.length; i++) {
+        j_tbs[i].onclick = function () {
+          //flag控制全选按钮是否选中
+          var flag = true;
+          //每次点击，都要循环查看下面的所有复选框是否有没选中的，如果有一个没选中的，上面的全选就不变选中
+          for (var i = 0; i < j_tbs.length; i++) {
+            if (!j_tbs[i].checked) {
+              flag = false;
+              break; //break可以退出for循环 这样可以提高效率 因为只要有一个没有选中下面就无需判断了
+            }
+          }
+          j_cbAll.checked = flag;
+        };
+      }
+    </script>
+  </body>
+</html>
