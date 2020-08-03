@@ -1149,3 +1149,106 @@ this.className = 'change';
     </script>
   </body>
 </html>
+
+
+## 自定义属性的操作
+1.获取属性值
+①element.属性  获取属性值  
+②element.getAtrribute('属性')；只要获得自定义的属性（标准），程序员自己添加的属性称为自定义属性
+2.设置属性值
+①element.属性='值'   设置内置属性值
+②element.setAtrribute('属性','值');  主要针对于自定义属性
+3.移除属性 
+element.removeAtrribute('属性');
+
+案例：tab栏切换（重点案例）
+当鼠标点击上面相应的选项卡（tab），下面内容跟随变化
+案例分析：①Tab栏切换有2个大的模块②上面的选项卡点击某一个，当前这一个底色会是红色，其余不变（排他思想）修改类名的方式③下面的模块内容，会跟随上面的选项卡变化，所以下面模块变化写到点击事件里面④规律：下面的模块显示内容和上面的选项卡一一对应，相匹配
+⑤核心思路：给上面的tab_list里面的所有小li添加自定义属性，属性值从0开始编号⑥当我们点击tab_list里面的某个小li，让tab_con里面的对应序号的内容显示，其余隐藏（排他思想）
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .tab_list li {
+        float: left;
+        height: 39px;
+        line-height: 39px;
+        padding: 0 20px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .tab_list .current {
+        background-color: #c81623;
+        color: #fff;
+      }
+      .item_info {
+        padding: 20px 0 0 20px;
+      }
+      .item {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tab">
+      <div class="tab_list">
+        <ul>
+          <li class="current">商品介绍</li>
+          <li>规格与包装</li>
+          <li>售后保障</li>
+          <li>商品评价（5000）</li>
+          <li>手机社区</li>
+        </ul>
+      </div>
+      <div class="tab_con">
+        <div class="item" style="display: block;">
+          商品介绍模块内容
+        </div>
+        <div class="item">
+          规格与包装模块内容
+        </div>
+        <div class="item">
+          售后保障模块内容
+        </div>
+        <div class="item">
+          商品评价（5000）模块内容
+        </div>
+        <div class="item">
+          手机社区模块内容
+        </div>
+      </div>
+    </div>
+    <script>
+      //获取元素
+      var tab_list = document.querySelector(".tab_list");
+      var lis = tab_list.querySelectorAll("li");
+      var items = document.querySelectorAll(".item");
+      //for循环绑定点击事件
+      for (var i = 0; i < lis.length; i++) {
+        //开始给5个小li设置索引号 (自定义属性)
+        lis[i].setAttribute("index", i);
+        lis[i].onclick = function () {
+          ////1.上面的选项卡点击某一个，当前这一个底色会是红色，其余不变（排他思想）修改类名的方式
+
+          //排他思想：干掉所有人，其余的li清除class这个类
+          for (var i = 0; i < lis.length; i++) {
+            lis[i].className = "";
+          }
+          //留下我自己
+          this.className = "current";
+          //2.下面的显示内容模块：下面的模块内容，会跟随上面的选项卡变化
+          var index = this.getAttribute("index");
+          //干掉所有人，让其余的item 这些div隐藏
+          for (var i = 0; i < lis.length; i++) {
+            items[i].style.display = "none";
+          }
+          //留下我自己 让对应的item显示出来
+          items[index].style.display = "block";
+        };
+      }
+    </script>
+  </body>
+</html>
