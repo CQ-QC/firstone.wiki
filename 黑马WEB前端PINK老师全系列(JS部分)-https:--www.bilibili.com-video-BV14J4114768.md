@@ -1252,3 +1252,43 @@ element.removeAtrribute('属性');
     </script>
   </body>
 </html>
+
+
+## H5自定义属性
+自定义属性目的：是为了保存并使用数据。有些数据可以保存到页面，而不用保存到数据库中
+自定义属性获取是通过getAtrribute('属性')获取
+但是有些自定义属性很容易引起歧义，不容易判断是元素的内置属性还是自定义属性
+H5给我们新增了自定义属性：
+1.设置H5自定义属性
+H5规定自定义属性data开头作为属性名并且赋值
+比如<div data-index='1'></div>或者使用JS设置element.setAtrribute('data-index',2);
+2.获取H5自定义属性
+①兼容性获取  element.getAtrribute('data-index');
+②H5新增element.dataset.index或者element.dataset['index'];
+dataset是一个集合 里面存放了所有以date开头的自定义属性   它只能获取date-开头的属性
+注：如果自定义属性里面有多个-链接的单词，我们获取的时候采取 驼峰命名法 element.dataset.listName/element.dataset['listName']
+
+# 节点操作
+##  为什么学习节点操作
+### 获取元素通常使用两种方式：
+1.利用SOM提供的方法获取元素
+①document.getElementById()
+②document.getElementByTagName()
+③document.querySelector()等
+逻辑性不强，繁琐
+2.利用节点层级关系获取元素
+①利用父子兄节点关系获取元素
+②逻辑性强，但是兼容性稍差
+
+这两种方式可以获取元素节点，我们后面都会使用，但是节点操作更简单
+
+## 节点概述
+网页中所有的内容都是节点（标签、属性、文本、注释等），在DOM中，节点使用node来表示
+HTML DOM树中的所有节点均可通过JavaScript进行访问，所有HTML元素（节点）均可被就修改，也可以创建或删除
+
+一般地，节点至少拥有nodeType(节点类型)、nodeName(节点名称)和nodeValue(节点值)这三个基本属性
+
+元素节点 nodeType 为1
+属性节点 nodeType 为2
+文本节点 nodeType 为3（文本节点包含文本、空格、换行等）
+在实际开发中 节点操作主要操作的是元素节点
