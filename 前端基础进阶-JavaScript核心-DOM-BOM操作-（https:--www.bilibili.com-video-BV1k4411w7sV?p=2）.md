@@ -1,5 +1,7 @@
 # Web APIs
-①与JavaScript 语法阶段的关联性  ②什么是API ③什么是Web API
+①与JavaScript 语法阶段的关联性  
+②什么是API：Application Programming Interface 应用程序编程接口 是一些预先定义的函数，目的是提供应用程序与开发人员基于软件或硬件得计访问一组例程的能力，而又无需访问源码，或者理解内部工作机制的细节  简单理解：API是给程序员提供的一种工具，以便能更轻松的实现想要完成的功能 
+③什么是Web API：是浏览器提供的一套操作浏览器功能和页面元素的API（BOM和DOM）
 
 ## JS的组成：[ECMAScript]+[DOM页面文档对象模型+BOM浏览器对象模型]  [ECMAScript]就是JavaScript   [DOM+BOM]就是Web APIs
 JavaScript阶段学的是基础的语法 为后面的课程做准备  
@@ -19,10 +21,13 @@ console.dir() 打印的是我们返回元素的对象 更好的查看里面的�
 ②根据标签名获取
 使用getElementsByTagName()方法可以返回带有指定标签名的对象的集合 返回的是获取过来的元素对象的集合 以伪数组的形式（有长度，有索引号）存储的  eg：console.log(lis[0]); 
 如果要依次打印所有的元素对象 则要遍历   得到的元素对象是动态的
+如果页面中只有一个所找的标签，返回的还是伪数组的形式
+如果页面中没有这个元素，返回的空的伪数组形式
+
 element.getElementsByTagName() 可以得到这个元素里面的某些标签
 doucument.getElementsByClassName('类名'); 根据类名获取某些元素的集合
 ③通过HTML5新增的方法获取
-doucument.querySelector('选择器');返回指定选择器的第一个元素对象 切记选择器要加符号
+doucument.querySelector('选择器');返回指定选择器的第一个元素对象 切记选择器要加符号（#/.）
 doucument.querySelectorAll('选择器');返回指定选择器的所有的元素
 eg：doucument.querySelector('.box');/doucument.querySelector('#nav');/doucument.querySelector('li');
 ④特殊元素获取（body/html）
@@ -54,7 +59,7 @@ src、href/id、alt、title
 
 案例：分时显示不同的图片，显示不同的问候语
 思路①根据系统不同时间来判断的，所以需要用到日期内置对象对象
-②利用多分支语句来设置不同的图片
+②利用多分支语句来设置不同的图片 
 ③需要一个图片，并且根据时间修改图片，就需要用到操作元素SRC属性
 ④需要一个div元素  显示不同的问候语，修改元素内容即可
 
@@ -382,7 +387,7 @@ this.className = 'change';
 排他思想：如果有同一组元素，我们想要某一元素实现某种样式，需要用到循环的排他思想算法①所有元素全部清楚样式（干掉其他人）②给当前元素设置样式（留下我自己）③注意顺序不能颠倒，首先干掉其他人，再设置自己
 案例：多按钮点击事件
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"> 
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -777,7 +782,7 @@ dataset是一个集合 里面存放了所有以date开头的自定义属性   �
 # 节点操作
 ##  为什么学习节点操作
 ### 获取元素通常使用两种方式：
-1.利用SOM提供的方法获取元素
+1.利用DOM提供的方法获取元素
 ①document.getElementById()
 ②document.getElementByTagName()
 ③document.querySelector()等
@@ -800,5 +805,16 @@ HTML DOM树中的所有节点均可通过JavaScript进行访问，所有HTML元�
 在实际开发中 节点操作主要操作的是元素节点
 
 ## 节点层级：利用DOM树可以把节点分为不同的层级关系，常见的是父子兄层级关系
-1.父级节点:node.parentNode 得到的是离元素最近的父级节点（亲爸爸）如果找不到父节点就返回为null
+1.父级节点:node.parentNode 得到的是离元素最近的父级节点（亲爸爸）如果找不到父节点就返回为null   eg：
+2.子节点：
+①parentNode.childNodes(标准) 返回的是包含指定的子节点的集合(包含元素节点，文本节点等等)，该集合为即时更新的集合  eg：ui.childNodes;
+②parentNode.children(非标准)   只返回子元素节点，其余节点不反回（重点掌握）
+返回第一个和最后一个子节点
+③parentNode.firstChild 第一个子节点，不管是文字节点还是元素节点都一起取到
+④parentNode.lastChild 最后一个子节点，不管是文字节点还是元素节点都一起取到
+⑤parentNode.firstElementChild 有兼容性问题 IE9以上才支持
+⑥parentNode.lastElementChild   有兼容性问题 IE9以上才支持
 
+那么怎么解决操作不方便和兼容性问题呢？实际开发使用
+1.如果想要第一个子元素节点，可以使用parentNode.children[0]
+2.如果想要最后一个子元素节点，可以使用parentNode.children[length-1]
