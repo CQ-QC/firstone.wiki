@@ -805,6 +805,7 @@ HTML DOM树中的所有节点均可通过JavaScript进行访问，所有HTML元�
 在实际开发中 节点操作主要操作的是元素节点
 
 ## 节点层级：利用DOM树可以把节点分为不同的层级关系，常见的是父子兄层级关系
+### 父子节点
 1.父级节点:node.parentNode 得到的是离元素最近的父级节点（亲爸爸）如果找不到父节点就返回为null   eg：
 2.子节点：
 ①parentNode.childNodes(标准) 返回的是包含指定的子节点的集合(包含元素节点，文本节点等等)，该集合为即时更新的集合  eg：ui.childNodes;
@@ -818,3 +819,36 @@ HTML DOM树中的所有节点均可通过JavaScript进行访问，所有HTML元�
 那么怎么解决操作不方便和兼容性问题呢？实际开发使用
 1.如果想要第一个子元素节点，可以使用parentNode.children[0]
 2.如果想要最后一个子元素节点，可以使用parentNode.children[length-1]
+
+案例：下拉菜单
+①导航里面的li都有鼠标经过效果，所以需要循环注册鼠标事件
+②核心原理：当鼠标经过li时 里面的下拉菜单ul（是li的第二个孩子）显示，当鼠标离开，则ul隐藏
+
+代码没写好
+
+### 兄弟节点
+1.node.nextSibling  nextSibling返回当前元素的下一个兄弟节点，找不到则返回null，也是包含元素节点和文本节点等所有的节点
+2.node.previousSibling  previousSibling返回当前元素的上一个兄弟节点，找不到则返回null，也是包含元素节点和文本节点等所有的节点
+
+3.node.nextElementSibling   nextElementSibling返回的是当前元素的下一个兄弟元素节点，找不到则返回null
+4.node.previousElementSibling   previousElementSibling返回的是当前元素的上一个兄弟元素节点，找不到则返回null
+注意：3&4这两个方法有兼容性问题，IE9以上才支持
+如何解决兼容性问题？自己封装一个兼容性的函数
+function getNextElementSibling(element){
+    var el = element;
+    while (el==el.nextSibling){
+        if(el.nodeType===1){
+            return el;
+        }
+    }
+    return null;
+}
+我们想要页面添加一个新的元素：1.创建元素2.添加元素
+### 创建节点
+document.creatElement('tagName')  
+document.creatElement('tagName')  方法创建有tagName指定的HTML元素。因为这些元素原先不存在，是根据我们的需求动态动态生成的，所以我们也称为动态创建元素节点
+### 添加节点
+1.node.appendChild(child)  其中node是父节点，child是子节点  后面追加元素（类似于数组中的push）
+node.appendChild(child)方法将一个节点添加到指定父节点的子节点列表末尾。类似于css里面的after伪元素  
+2.node.insertBefore(child,指定元素)
+node.insertBefore()方法将一份节点添加到父节点的指定子节点前面，类似于css里面的before伪元素
