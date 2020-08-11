@@ -845,10 +845,119 @@ function getNextElementSibling(element){
 }
 我们想要页面添加一个新的元素：1.创建元素2.添加元素
 ### 创建节点
-document.creatElement('tagName')  
-document.creatElement('tagName')  方法创建有tagName指定的HTML元素。因为这些元素原先不存在，是根据我们的需求动态动态生成的，所以我们也称为动态创建元素节点
+document.createElement('tagName')  
+document.createElement('tagName')  方法创建有tagName指定的HTML元素。因为这些元素原先不存在，是根据我们的需求动态动态生成的，所以我们也称为动态创建元素节点
 ### 添加节点
 1.node.appendChild(child)  其中node是父节点，child是子节点  后面追加元素（类似于数组中的push）
 node.appendChild(child)方法将一个节点添加到指定父节点的子节点列表末尾。类似于css里面的after伪元素  
 2.node.insertBefore(child,指定元素)
 node.insertBefore()方法将一份节点添加到父节点的指定子节点前面，类似于css里面的before伪元素
+
+
+案例：简单版发布留言案例
+①核心思路：点击按钮之后，就动态创建一个li，添加到ul里面
+②创建li的同时，把文本域里面的值通过li.innerHTML赋值给li
+③如果想要新的留言在后面显示就用appendChild如果想要前面显示就用insetBefore
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <textarea name="" id="">123</textarea>
+    <button>发布</button>
+    <ul></ul>
+    <script>
+      //获取元素
+      var btn = document.querySelector("button");
+      var text = document.querySelector("textarea");
+      var ul = document.querySelector("ul");
+      btn.onclick = function () {
+        //避免没有输入内容添加一个空的li
+        if (text.value == "") {
+          alert("您没有输入内容");
+          return false;
+        } else {
+          //用户输入了内容
+          //①创建元素
+          var li = document.createElement("li");
+          //再给li赋值，即用户的评论内容（先创建再赋值）
+          li.innerHTML = text.value;
+          //②添加元素
+          ul.appendChild(li);
+        }
+      };
+    </script>
+  </body>
+</html>
+
+
+## 删除节点
+node.removeChild(child)
+node.removeChild(child)方法从DOM中删除一个子节点，返回删除的节点，node为父节点，child为子节点（要删除的 ）
+
+案例：删除留言
+案例分析：
+①当我们把文本域里面的值赋值给li的时候，多添加一个删除的链接
+②需要把所有的链接获取过来，当我们点击当前的链接的时候，删除当前链接所在的li
+③阻止链接跳转需要添加javascript:void(0);或者javascript:;
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      ul {
+        margin-top: 50px;
+      }
+      li {
+        width: 300px;
+        padding: 5px;
+        background-color: rgb(245, 209, 243);
+        color: red;
+        font-size: 14px;
+        margin: 15px 0;
+      }
+      li a {
+        float: right;
+      }
+    </style>
+  </head>
+  <body>
+    <textarea name="" id=""></textarea>
+    <button>发布</button>
+    <ul></ul>
+    <script>
+      //获取元素
+      var btn = document.querySelector("button");
+      var text = document.querySelector("textarea");
+      var ul = document.querySelector("ul");
+      btn.onclick = function () {
+        //避免没有输入内容添加一个空的li
+        if (text.value == "") {
+          alert("您没有输入内容");
+          return false;
+        } else {
+          //用户输入了内容
+          //①创建元素
+          var li = document.createElement("li");
+          //再给li赋值，即用户的评论内容（先创建再赋值）
+          li.innerHTML = text.value + "<a href='javascript:;'>删除</a>";
+          //②添加元素
+          //ul.appendChild(li);
+          ul.insertBefore(li, ul.children[0]);
+          var as = document.querySelectorAll("a");
+          for (var i = 0; i < as.length; i++) {
+            as[i].onclick = function () {
+              ul.removeChild(this.parentNode);
+            };
+          }
+        }
+      };
+    </script>
+  </body>
+</html>
