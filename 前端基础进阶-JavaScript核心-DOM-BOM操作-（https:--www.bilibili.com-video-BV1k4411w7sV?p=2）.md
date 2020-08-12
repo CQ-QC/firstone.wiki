@@ -961,3 +961,110 @@ node.removeChild(child)方法从DOM中删除一个子节点，返回删除的节
     </script>
   </body>
 </html>
+## 复制节点
+node.cloneNode()
+node.cloneNode()方法返回调用该方法的节点的一个副本，也称为克隆节点/拷贝节点，①括号为空或者里面是false的话 是浅拷贝 只复制标签 不复制里面的内容②括号为空或者里面是true的话 是深拷贝 复制标签 并且复制里面的内容
+
+案例：动态生成表格
+案例分析：①因为里面的学生数据都是动态的，我们需要js动态生成，这里我们模拟数据，自定义好数据，数据我们采用对象形式存储②所有的数据都是放在tbody里面的行里面③因为行很多，我们需要循环创建多个行（对应多个人）④每个行里面又有很多单元格（对应里面的属性）我们还继续使用循环创建多个单元格，并且把数据存到里面（双重for循环）⑤最后一列单元格时删除，需要单独创建单元格
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        width: 500px;
+        margin: 100px auto;
+        border-collapse: collapse;
+        text-align: center;
+      }
+      td,
+      th {
+        border: 1px solid #333;
+      }
+      thead tr {
+        height: 40px;
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <table cellspacing="0">
+      <thead>
+        <tr>
+          <th>姓名</th>
+          <th>科目</th>
+          <th>成绩</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script>
+      //1.先去准备好学生的数据
+      var dates = [
+        {
+          name: "魏璎珞",
+          subject: "JavaScript",
+          score: 100,
+        },
+        {
+          name: "弘历",
+          subject: "JavaScript",
+          score: 100,
+        },
+        {
+          name: "傅恒",
+          subject: "JavaScript",
+          score: 100,
+        },
+        {
+          name: "明玉",
+          subject: "JavaScript",
+          score: 100,
+        },
+      ];
+      //2.往tbody里面创建行，有几个人创建几个行（数组的长度）
+      var tbody = document.querySelector("tbody");
+      for (i = 0; i < dates.length; i++) {
+        //外面的for循环管行tr
+        //创建tr行 赋值给
+        var tr = document.createElement("tr");
+        //插入行
+        tbody.appendChild(tr);
+        //行里面创建单元格td 单元格的数量取决于每个对象里面的属性个数 for循环遍历对象得到
+        for (var k in dates[i]) {
+          //里面的for循环管列td
+          //创建单元格
+          var td = document.createElement("td");
+          //把对象里面的属性值给td
+          td.innerHTML = dates[i][k];
+          tr.appendChild(td);
+        }
+        //创建最后一列的有删除两个字的单元格
+        var td = document.createElement("td");
+        td.innerHTML = '<a href="javascript:;">删除</a>';
+        tr.appendChild(td);
+      }
+      //删除操作：把所有的a都获取过来，点击删除，把a所在的行删除
+      var as = document.querySelectorAll("a");
+      for (var i = 0; i < as.length; i++) {
+        as[i].onclick = function () {
+          //点击a 删除a所在的行 a的爸爸时单元格 a的爷爷才是它所在的行
+          tbody.removeChild(this.parentNode.parentNode);
+        };
+      }
+      // 遍历对象:for(var k in obj){
+      //     k得到的是属性名
+      //     obj[k]得到的是属性值
+      // }
+    </script>
+  </body>
+</html>
+
+## 三种动态创建元素的区别
+1.document.write() 是直接将内容写入页面的内容流，但是文档流执行完毕，则它会导致页面全部重绘
+2.innerHTML 创建多个元素效率更高（不要拼接字符串，采取数组形式拼接），结构稍微复杂
+3.document.createElement()创建多个元素效率稍微低一点，但是结构清晰
