@@ -1068,3 +1068,47 @@ node.cloneNode()方法返回调用该方法的节点的一个副本，也称为�
 1.document.write() 是直接将内容写入页面的内容流，但是文档流执行完毕，则它会导致页面全部重绘
 2.innerHTML 创建多个元素效率更高（不要拼接字符串，采取数组形式拼接），结构稍微复杂
 3.document.createElement()创建多个元素效率稍微低一点，但是结构清晰
+
+# 事件高级
+## 注册事件概述
+给元素添加事件，称为注册事件或者绑定事件
+注册事件有两种方式：传统方式和方法监听注册方式
+a.传统注册方式：①利用on开头的事件onclick②<button onclick="alert('hi~')"></button>③btn.onclick=function(){}④特点：注册事件的唯一性⑤同一个元素同一个事件只能设置一个处理函数，最后注册的处理函数将会覆盖前面注册的处理函数
+b.方法监听注册方式①w3c标准 推荐方式②addEventListener它是一个方法③IE9之前的IE不支持此方法 可使用attachEvent()代替④特点：同一个元素同一个事件可以注册多个监听器（function）⑤按注册顺序依次执行
+
+## addEventListener事件监听方式(IE9之前的IE不支持此方法)
+eventTarget.addEventListener(type,listener[,useCapture])
+eventTarget.addEventListener()方法将指定的监听器注册到eventTarget（目标对象）上，当该对象触发指定的事件时，就会执行事件处理函数①type：事件类型字符串。比如click、mouseover,注意这里不到带on，要加引号②Listener：事件处理函数，事件发生时，会调用该监听函数③useCapture：可选参数，是一个布尔值，默认是false，学会DOM事件流后，我们再进一步学习 
+ eg：btns[1].addEventListener('click',function(){
+      alert(33);
+})
+
+## attachEvent事件监听方式(IE9之前的IE)
+eventTarget.attachEvent(eventNameWithOn,callback)
+eventTarget.attachEvent()方法将指定的监听器注册到eventTarget（目标对象）上，当该对象触发指定的事件时，指定的回调函数就会被执行，该方法接受两个参数①eventNameWithOn：事件类型字符串，比如onclick、onmouseover 这里要带on②callback：事件处理函数，当目标触发事件时回调函数被调用
+
+## 删除事件（解绑事件）
+1.传统方式删除事件:enentTarget.onclick=null;
+2.方法监听注册方式
+①eventTarget.removeEventListener(type,listener[,useCapture])
+eg:div[1].addEventListener('click',fn)//里面的fn 不需要调用加小括号
+function fn(){
+   alert(88);
+   div[1].removeEventListener('click',fn);
+}
+②eventTarget.detachEvent(eventNameWithOn,callback)
+
+
+## DOM事件流
+事件流描述的是从页面中接收事件的顺序
+事件发生时会在元素节点之间按照特定的顺序传播，这个传播过程即DOM事件流
+比如我们给一个div注册了点击事件：
+DOM流分为三个阶段：①捕获阶段②当前目标阶段③冒泡阶段
+事件冒泡：IE最早提出，事件开始时由最具体的元素接收，然后逐级向上传播到DOM最顶层节点的过程
+事件捕获：网景最早提出，由DOM最顶层节点开始，然后逐级向上传播到最具体的元素接收的过程
+
+addEventListener()  如果第三个参数是true 那么则处于捕获阶段
+eg：son.addEventListener('click',function(){
+    alert('son');
+},true);
+如果第三个参数是false 那么则处于冒泡阶段
