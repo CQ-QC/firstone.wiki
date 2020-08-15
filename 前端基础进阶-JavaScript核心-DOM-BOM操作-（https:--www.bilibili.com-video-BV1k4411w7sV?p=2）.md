@@ -1112,3 +1112,6 @@ eg：son.addEventListener('click',function(){
     alert('son');
 },true);
 如果第三个参数是false 那么则处于冒泡阶段
+
+
+## 事件对象 
