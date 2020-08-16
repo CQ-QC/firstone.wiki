@@ -1115,3 +1115,87 @@ eg：son.addEventListener('click',function(){
 
 
 ## 事件对象 
+eg：div.onclick=function(event){}
+div.addEventListener('click',function{e})
+1.event就是一个事件对象，写到我们侦听函数的小括号里面 当形参来看
+2.事件对象只有有了事件才会存在，它是系统给我们自动创建的，不需要我们传递形参
+3.事件对象 是 我们事件的一系列相关数据的集合 跟事件相关的 比如鼠标点击里面就包含了鼠标的相关信息，鼠标坐标啊，如果是键盘事件的话 里面就包含键盘的信息 比如 判断用户按下了哪个键
+4.这个事件对象可以自己命名，比如 event、evt、e
+5.事件对象也有兼容性问题 ie678 通过window.event来获取事件对象  
+兼容性写法 e=e||window.event 
+
+事件对象常见的属性和方法
+1.e.target 返回触发事件的对象  与this不同 this是绑定事件的对象 
+ie678不兼容 用e.srcElement
+2.e.type 返回mouseover、mouseout、click(不带on)
+3.阻止默认行为（事件）让链接不跳转/让提交按钮不提交
+e.preventDefault()   低版本浏览器：e.returnValue
+return false;高低版本都支持，没有兼容性问题  但是后面的代码将不执行&只限于传统的注册方式
+4.阻止事件冒泡 怎么阻止冒泡
+事件冒泡：开始是由最具体的数据接收，然后逐级向上传播到DOM最顶层节点
+事件冒泡本身的特征  会带来的坏处，也会带来的好处，需要我们灵活掌握
+
+阻止事件冒泡
+标准写法：利用事件对象里面的stopPropagation()方法
+兼容问题：后面跟一个e.cancelBubble=true;
+
+if(e&&e.stopPropagation){
+    e.stopPropagation();
+}else{
+    window.event.cancelBubble=true;
+}
+
+事件委托（代理、委派）
+生活中的场景：100个同学  100个快递
+事件委托也称为事件代理，在jQuery里面称为事件委派 
+**事件委托的原理：不是每个子节点单独设置事件监听器，而是事件监听器设置在其父节点上，然后利用冒泡原理影响设置每个子节点**
+
+案例：ul里面包含还几个小li  给ul注册点击事件，然后利用事件对象的target来找到当前点击的li，因为点击li，事件会冒泡到ul上，ul有注册事件，就会触发事件监听器
+
+事件委托的作用：我们只操作了一次DOM，提高了程序的性能
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <ul>
+      <li>知否知否，点我应有弹框在手！</li>
+      <li>知否知否，点我应有弹框在手！</li>
+      <li>知否知否，点我应有弹框在手！</li>
+      <li>知否知否，点我应有弹框在手！</li>
+      <li>知否知否，点我应有弹框在手！</li>
+    </ul>
+    <script>
+      //事件委托的核心原理：给父节点添加侦听器，利用事件冒泡影响每个子节点
+      var ul = document.querySelector("ul");
+      ul.addEventListener("click", function (e) {
+        alert("知否知否，点我应有弹框在手！");
+        //e.target 可以得到我们点击的对象
+        e.target.style.backgroundColor = "pink";
+      });
+    </script>
+  </body>
+</html>
+
+常用的鼠标事件
+1.禁止鼠标右键菜单
+contextmenu主要控制应该何时显示上下文菜单，主要用于程序员取消默认的上下文菜单
+document.addEventListener('contextmenu',function(e){
+    e.preventDefault();
+})
+2.禁止鼠标选中（selectstart开始选中）
+document.addEventListener('selectstart',function(e){
+    e.preventDefault();
+}) 
+
+鼠标事件对象 event对象代表事件的状态，跟事件相关的一系列信息的集合，现阶段主要用鼠标事件对象 MouseEvent和键盘事件对象 KeyboardEvent
+
+e.clientX  返回鼠标相对于浏览器窗口可视化的X坐标
+e.clientY  返回鼠标相对于浏览器窗口可视化的Y坐标
+e.pageX   返回鼠标相对于文档页面的X坐标 IE9+支持
+e.pageY   返回鼠标相对于文档页面的Y坐标 IE9+支持
+e.screenX  返回鼠标相对于电脑屏幕的X坐标
+e.screenY  返回鼠标相对于电脑屏幕的Y坐标
