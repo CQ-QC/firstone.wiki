@@ -1198,4 +1198,71 @@ e.clientY  返回鼠标相对于浏览器窗口可视化的Y坐标
 e.pageX   返回鼠标相对于文档页面的X坐标 IE9+支持
 e.pageY   返回鼠标相对于文档页面的Y坐标 IE9+支持
 e.screenX  返回鼠标相对于电脑屏幕的X坐标
-e.screenY  返回鼠标相对于电脑屏幕的Y坐标
+e.screenY  返回鼠标相对于电脑屏幕的Y坐标 
+
+案例：跟随鼠标的天使
+案例分析：①鼠标不断的移动，使用鼠标移动事件：mousemove②在页面中移动，给document注册时间③图片要移动距离，而且不占位置，我们使用绝对定位即可④核心原理：每次鼠标移动，我们都会获得最新的鼠标坐标，把这个x和y坐标作为图片的top和left值就可以移动图片
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      img {
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="images/openeyes.png" alt="" />
+    <script>
+      var pic = document.querySelector("img");
+      document.addEventListener("mousemove", function (e) {
+        //mousemove只要我们鼠标移动1px，就会触发这个事件
+        //核心原理：每次鼠标移动，我们都会获得最新的鼠标坐标，把这个x和y坐标作为图片的top和left值就可以移动图片
+        var x = e.pageX;
+        var y = e.pageY;
+        //千万不要忘记给元素top，left加单位
+        pic.style.left = x + "px";
+        pic.style.top = y + "px";
+      });
+    </script>
+  </body>
+</html>
+
+
+## 常用的键盘事件
+①onkeyup:某个键盘按键被松开时触发
+docuemnt.onkeyup=function(){};
+document.addEventListener('keyup',function(){});
+②onkeydown:某个键盘按键被按下时触发
+③onkeypress:某个键盘按键被按下时触发 但是它不识别功能键 比如 crtl shift 箭头等
+三个事件的执行顺序：onkeydown>onkeypress>onkeyup
+
+## 键盘事件对象
+keyCode:返回的是被按下的键的ASCII码值，来判断按下的是哪个键
+我们的keyup和keydown不区分大小写，a和A得到的都是65
+keypress事件区分大小写
+
+案例：模拟京东按键输入内容，当我们按下s键，光标就定位到搜索框
+案例分析：①核心思路：检测用户是否按下了s键，如果按下s键，就把光标定位到搜索框里面②使用键盘事件对象里面的keyCode判断用户按下的是否是s键③搜索框获得焦点：使用js里面的focus()方法
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" />
+    <script>
+      var search = document.querySelector("input");
+      document.addEventListener("keyup", function (e) {
+        if (e.keyCode === 83) {
+          search.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
