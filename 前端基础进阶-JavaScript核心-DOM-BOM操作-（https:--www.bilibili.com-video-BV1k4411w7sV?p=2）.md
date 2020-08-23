@@ -19,7 +19,7 @@ DOM把以上内容都看作是对象
 document.getElementBYId('id名')  参数是大小写敏感的字符串 返回的是一个元素对象
 console.dir() 打印的是我们返回元素的对象 更好的查看里面的属性和方法
 ②根据标签名获取
-使用getElementsByTagName()方法可以返回带有指定标签名的对象的集合 返回的是获取过来的元素对象的集合 以伪数组的形式（有长度，有索引号）存储的  eg：console.log(lis[0]); 
+使用document.getElementsByTagName()方法可以返回带有指定标签名的对象的集合 返回的是获取过来的元素对象的集合 以伪数组的形式（有长度，有索引号）存储的  eg：console.log(lis[0]); 
 如果要依次打印所有的元素对象 则要遍历   得到的元素对象是动态的
 如果页面中只有一个所找的标签，返回的还是伪数组的形式
 如果页面中没有这个元素，返回的空的伪数组形式
@@ -45,7 +45,7 @@ btn.onclick = function(){
    alert('点秋香')；
 } 
 
-执行时间的步骤
+执行事件的步骤
 ①获取事件源
 ②注册事件（绑定事件） 鼠标点击左键onclick  鼠标经过触发onmouseover  鼠标离开触发onmouseout  获得鼠标焦点触发onfocus  失去鼠标焦点触发onblur  鼠标移动触发onmousemove  鼠标弹起触发onmouseup  鼠标按下触发onmousedown
 ③添加事件处理程序（采取函数赋值形式）
