@@ -1098,8 +1098,7 @@ function fn(){
 }
 ②eventTarget.detachEvent(eventNameWithOn,callback)
 
-
-## DOM事件流
+# DOM事件流
 事件流描述的是从页面中接收事件的顺序
 事件发生时会在元素节点之间按照特定的顺序传播，这个传播过程即DOM事件流
 比如我们给一个div注册了点击事件：
@@ -1266,3 +1265,127 @@ keypress事件区分大小写
     </script>
   </body>
 </html>
+
+案例：模拟京东快递单号查询
+要求：当我们在文本框中输入内容时，文本框上面自动显示大字号的内容
+案例分析：
+①快递单号输入内容时，上面的大号字(con)显示  （它里面的字号更大）
+②表单检测用户输入：给表单添加键盘事件
+③同时把快递单号里面的值（value）获取过来通过innerText赋值给con盒子作为内容
+④如果快递单号里面内容为空，则隐藏大号字体盒子con
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .search {
+        position: relative;
+        width: 178px;
+        margin: 100px;
+      }
+      .con {
+        display: none;
+        position: absolute;
+        top: -40px;
+        width: 171px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        box-shadow: 0 2px 4px rgba(0, 0);
+        padding: 5px 0;
+        font-size: 18px;
+        line-height: 20px;
+        color: #333;
+      }
+      .con::before {
+        content: "";
+        width: 0;
+        height: 0;
+        position: absolute;
+        top: 28px;
+        left: 18px;
+        border: 8px solid #000;
+        border-style: solid dashed dashed;
+        border-color: #fff transparent transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="search">
+      <div class="con">123</div>
+      <input type="text" placeholder="请输入您的快递单号" class="jd" />
+    </div>
+
+    <script>
+      // ①快递单号输入内容时，上面的大号字(con)显示  （它里面的字号更大）
+      // ②表单检测用户输入：给表单添加键盘事件
+      // ③同时把快递单号里面的值（value）获取过来通过innerText赋值给con盒子作为内容
+      // ④如果快递单号里面内容为空，则隐藏大号字体盒子con
+      var con = document.querySelector(".con");
+      var jd_input = document.querySelector(".jd");
+      jd_input.addEventListener("keyup", function () {
+        if (this.value != "") {
+          con.style.display = "block";
+          con.innerText = this.value;
+        } else {
+          con.style.display = "none";
+        }
+      });
+
+    </script>
+  </body>
+</html>
+注：为什么用keyup 不用keydown或者keypress?  这两个是事件触发的时候 内容还没有存入input里面 所以第一个为空  就不显示con  keypress更不行 不识别功能键（删除 ）
+补充：当文本框失去焦点 con隐藏  当文本框获得焦点时候 con又显示
+//失去焦点时候 隐藏con
+      jd_input.addEventListener("blur", function () {
+        con.style.display = "none";
+      });
+      //获得焦点时候 显示con
+      jd_input.addEventListener("focus", function () {
+        //里面的值不为空才显示con 如果是空也显示的话 con里面的初始值就显示出来了
+        if (this.value != "") {
+          con.style.display = "block";
+        }
+      });
+
+# BOM
+## 什么是BOM:BOM（Brower Object Model）即浏览器对象模型，它提供了独立于内容而与浏览器窗口进行交互的对象，其核心对象是window
+BOM由一系列的对象构成，并且每个对象都提供了很多方法与属性
+BOM缺乏标准，JavaScript语法的标准化组织是ECMA，DOM的标准化阻止是 W3C ，BOM 最初是Netscape浏览器标准的一部分（兼容性比较差）
+## DOM 与BOM的对比
+DOM
+①文档对象模型
+②DOM就是把【文档】当作一个【对象】来看待
+③DOM的顶级对象是document
+④DOM主要学习的是操作页面元素
+⑤DOM是W3C标准规范
+BOM
+①浏览器对象模型
+②把【浏览器】当做一个【对象】来看待
+③BOM的顶级对象是window
+④BOM学习的是浏览器窗口交互的一些对象
+⑤BOM是浏览器厂商在各自浏览器上定义的，兼容性较差
+
+## BOM的构成
+BOM比DOM更大，它包含了DOM
+window：document、location、navigation、screen、history
+window对象是浏览器的顶级对象，它具有双重角色：
+①它是JS访问浏览器窗口的一个接口（改变浏览器窗口的大小/让浏览器滚动、刷新页面）
+②它是一个全局对象，定义在全局作用域中的变量，函数都会变成window对象的属性和方法；在调用的时候可以省略window，前面学习的对话框都属于window的对象方法，如alert()、prompt()等
+注：window下面的一个特殊属性window.name(不要var name=10;)
+
+## window对象常见的事件
+### 窗口加载事件：window.onload
+window.onload=function(){}或者window.addEventListener('load',function(){})
+当文档内容完全加载完成会触发该事件（包括图像，脚本文件，CSS文件等），就调用的处理函数
+注意：
+①有了window.onload就可以把JS代码写在页面的上方，因为onload是等页面内容全部加载完毕再去执行处理函数
+②window.onload传统注册事件方式只能写一次，如果有多个，会以最后一个window.onload为准
+③如果使用addEventListener则没有限制
+
+类似的document.addEventListener('DOMContentLoaded',function(){})
+DOMContentLoaded事件触发时，仅当DOM加载完成，不包括样式表、图片、flash等等，就开始执行交互，IE9以上才支持；如果页面的图片很多的话，从用户访问到onload触发可能需要较长的时间，交互效果据不能实现，必然影响用户体验，此时DOMContentLoaded事件比较合适
+
+①load是等页面内容全部加载完毕，包含页面dom元素、图片、flash、css等等，才开始执行
+②DOMContentLoaded是DOM加载完毕（不包括样式表、图片、flash等等）就执行，加载速度比load快
