@@ -1389,3 +1389,38 @@ DOMContentLoaded事件触发时，仅当DOM加载完成，不包括样式表、�
 
 ①load是等页面内容全部加载完毕，包含页面dom元素、图片、flash、css等等，才开始执行
 ②DOMContentLoaded是DOM加载完毕（不包括样式表、图片、flash等等）就执行，加载速度比load快
+
+
+## 调整窗口大小事件 媒体查询 
+window.onresize=function(){}
+window.addEventListener("resize",function(){});
+注意：①只要窗口大小发生像素变化，就会触发这个事件②我们经常利用这个事件完成响应式布局。window.innerWidth当前屏幕的宽度
+
+## 两种定时器
+window对象给我们提供了2个非常好用的方法-定时器
+setTimeout()
+setInterval()
+### window.setTimeout(调用函数，[延迟的毫秒数])   
+setTimeout()方法用于设置一个定时器，该定时器在定时器到期后执行调用函数
+1.这个window在调用的时候可以省略
+2.这个延迟时间单位是毫秒。eg：2000 就是2秒  （可以省略，如果省略默认的是0）
+3.这个调用函数可以直接写函数 还可以写 函数名  （还有一个不提倡写法'函数名（）'）
+4.页面中可能有很多的定时器，预防混淆，我们经常给定时器加标识符
+setTimeout(function(){
+    console.log('时间到了');
+},2000);
+
+这个调用函数我们也称为回调函数callback
+普通函数是按照代码顺序直接调用
+而这个函数，需要等待时间，时间到了才去调用这个函数，因此称为回调函数简单理解：回调，就是回头调用的意思。上一件事干完，再回头调用这个函数（以前我们讲的element.onclick=function(){}或者element.addEventListener("click",fn)里面的函数也是回调函数）
+
+
+案例：5秒钟自动关闭的广告
+案例分析：①核心思路：5秒钟之后，就把这个广告隐藏起来②用定时器setTimeout
+<img src='' alt='' class='ad'>
+<script> 
+     var ad=document.querySelector('.ad');
+     setTimeout(function(){
+       ad.style.diaplay='none';
+},5000);
+</script>
