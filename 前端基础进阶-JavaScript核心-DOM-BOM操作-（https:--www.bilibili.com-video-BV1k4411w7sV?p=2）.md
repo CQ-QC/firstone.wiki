@@ -1424,3 +1424,72 @@ setTimeout(function(){
        ad.style.diaplay='none';
 },5000);
 </script>
+
+
+
+## 停止setTimeout()定时器
+window.clearTimeout(timeout ID)  
+window可以省略
+eg：
+var timer=setTimeout(function(){
+       ad.style.diaplay='none';
+},5000);
+ID就是timer
+ad.addEventListener('click',function(){
+   clearTimeout(timer);
+})
+
+
+### setInterval()定时器
+window.setInterval(回调函数，[间隔的毫秒数]);
+setInterval()方法重复调用一个函数，每隔一个时间，就去调用一次回调函数
+1.这个window在调用的时候可以省略
+2.这个延迟时间单位是毫秒。eg：2000 就是2秒  （可以省略，如果省略默认的是0）
+3.这个调用函数可以直接写函数 还可以写 函数名  （还有一个不提倡写法'函数名（）'）
+4.页面中可能有很多的定时器，预防混淆，我们经常给定时器加标识符
+
+案例：京东秒杀倒计时
+案例分析：
+①这个倒计时是不断变化的，因此需要定时器来自动变化（setInterval）
+②三个黑色盒子里面分别存放时分秒
+③三个黑色盒子利用innerHTML放入计算的小时、分钟、秒数
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style></style>
+  </head>
+  <body>
+    <div>
+      <span class="hour">1</span>
+      <span class="minute">2</span>
+      <span class="second">3</span>
+    </div>
+    <script>
+      var hour = document.querySelector(".hour");
+      var minute = document.querySelector(".minute");
+      var second = document.querySelector(".second");
+      var inputTime = +new Date("2020-9-3 18:00:00");
+      countDown();
+      setInterval(countDown, 1000);
+      function countDown() {
+        var nowTime = +new Date();
+        var times = (inputTime - nowTime) / 1000;
+        var h = parseInt((times / 60 / 60) % 24);
+        h = h < 10 ? "0" + h : h;
+        hour.innerHTML = h;
+        var m = parseInt((times / 60 / 60) % 60);
+        m = m < 10 ? "0" + m : m;
+        minute.innerHTML = m;
+        var s = parseInt(times % 60);
+        s = s < 10 ? "0" + s : s;
+        second.innerHTML = s;
+      }
+    </script>
+  </body>
+</html>
+
+## 停止setInterval()定时器
+window.clearInterval(IntervalID);
