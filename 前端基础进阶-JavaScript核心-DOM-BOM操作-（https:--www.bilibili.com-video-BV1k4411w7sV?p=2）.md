@@ -1493,3 +1493,46 @@ setInterval()方法重复调用一个函数，每隔一个时间，就去调用�
 
 ## 停止setInterval()定时器
 window.clearInterval(IntervalID);
+
+案例：发送短信功能，点击按钮后，该按钮60秒之内不能在此点击，防止重复发送短信
+案例分析：
+①按钮点击之后，会禁用 disable为true
+②同时按钮里面的内容会变化，注意button里面的内容通过innerHtml修改
+③里面的秒数是有变化的，因此需要用到定时器
+④定义一个变量，在定时器里面，不断递减
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    手机号码：<input type="number" /><button>发送</button>
+    <script>
+      var btn = document.querySelector("button");
+      var time = 3;
+      btn.addEventListener("click", function () {
+        this.disabled = true;
+        var timer = setInterval(function () {
+          if (time == 0) {
+            clearInterval(timer);
+            btn.disabled = false;
+            btn.innerHTML = "发送";
+            time = 3;
+          } else {
+            btn.innerHTML = "还剩下 " + time + " 秒";
+            time--;
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
+
+
+## this的指向问题
+this的指向在函数定义的时候是确定不了的，只有函数执行的时候才能确定this到底指向谁，一般情况下this的最终指向的是那个调用它的对象
+1.在全局作用域或者普通函数中的this指向全局对象window(注意定时器里的this指向window)
+2.方法调用中谁调用 this指向谁
+3.构造函数中this指向构造函数的实例
