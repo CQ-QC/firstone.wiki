@@ -1575,3 +1575,40 @@ path路径 由 零或多个‘/’符号隔开的字符串，一般用来表示�
 query参数 以键值对的形式，通过&符号分隔开来
 fragment片段 #后面内容 常见于链接 锚点
 
+## location对象的属性
+location.href:获取或者设置 整个URL
+Location.host 返回主机（域名）
+Location.port 返回端口号 如果未写返回 空字符串
+Location.pathname 返回路径
+Location.searth 返回参数
+Location.hash 返回片段 #后面内容 常见于链接锚点
+
+
+案例：5秒之后自动跳转页面
+案例分析:
+①利用定时器做倒计时效果
+②时间到了，就跳转页面，使用location.href
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div></div>
+    <script>
+      var div = document.querySelector("div");
+      var timer = 5;
+      setInterval(function () {
+        if (timer == 0) {
+          location.href = "http://www.cabp.com.cn";
+        } else {
+          div.innerHTML = "您将在" + timer + "秒中之后跳转到首页";
+          timer--;
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
+
