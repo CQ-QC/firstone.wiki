@@ -1612,3 +1612,65 @@ Location.hash 返回片段 #后面内容 常见于链接锚点
   </body>
 </html>
 
+案例：获取url的参数数据
+案例分析：
+1.第一个登陆页面，里面的提交表单，action提交到index.html页面
+2.第二个页面，可以使用第一个页面的参数，这样实现了一个数据不同页面之间的传递效果
+3.第二个页面之所以可以使用第一个页面里面的数据，是利用了URL里面的location.search参数
+4.在第二个页面中，需要把这个参数提取
+5.第一步去掉? 利用substr
+6.第二步 利用=号分割 键 和 值  split('=')
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div></div>
+    <script>
+      console.log(location.search);
+      //第一步去掉? 利用substr
+      var params = location.search.substr(1);
+      console.log(params);
+      //第二步 利用=号分割 键 和 值  split('=') 将字符串分割成数组
+      var arr = params.split("=");
+      console.log(arr);
+      var div = document.querySelector("div");
+      //把数据写入div中
+      div.innerHTML = arr[1] + "欢迎您";
+    </script>
+  </body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div></div>
+    <script>
+      console.log(location.search);
+      //第一步去掉? 利用substr
+      var params = location.search.substr(1);
+      console.log(params);
+      //第二步 利用=号分割 键 和 值  split('=') 将字符串分割成数组
+      var arr = params.split("=");
+      console.log(arr);
+      var div = document.querySelector("div");
+      //把数据写入div中
+      div.innerHTML = arr[1] + "欢迎您";
+    </script>
+  </body>
+</html>
+
+
+## location对象的方法
+location.assign() 跟href一样，可以跳转页面（也称为重定向页面）  记录浏览历史 可以后退
+location.replace() 替换页面内容，因为不记录历史，所以不能后退页面
+location.reload()  重新加载页面，相当于刷新按钮或者f5  如果参数为true强制刷新 ctrl+f5
