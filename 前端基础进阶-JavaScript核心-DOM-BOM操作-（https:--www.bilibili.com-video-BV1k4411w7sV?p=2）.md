@@ -1674,3 +1674,8 @@ Location.hash 返回片段 #后面内容 常见于链接锚点
 location.assign() 跟href一样，可以跳转页面（也称为重定向页面）  记录浏览历史 可以后退
 location.replace() 替换页面内容，因为不记录历史，所以不能后退页面
 location.reload()  重新加载页面，相当于刷新按钮或者f5  如果参数为true强制刷新 ctrl+f5
+
+## navigator对象
+navigator对象包含有关浏览器的信息，他有很多属性，我们最常用的是userAgent,该属性可以返回由客户机发送服务器的user-agent头部的值
+下面前端代码可以判断用户哪个终端打开页面，
+![](https://s1.ax1x.com/2020/09/12/wUOR0S.png)
