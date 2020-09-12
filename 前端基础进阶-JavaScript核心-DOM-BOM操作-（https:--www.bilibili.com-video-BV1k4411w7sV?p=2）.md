@@ -1679,3 +1679,55 @@ location.reload()  重新加载页面，相当于刷新按钮或者f5  如果参
 navigator对象包含有关浏览器的信息，他有很多属性，我们最常用的是userAgent,该属性可以返回由客户机发送服务器的user-agent头部的值
 下面前端代码可以判断用户哪个终端打开页面，
 ![](https://s1.ax1x.com/2020/09/12/wUOR0S.png)
+if(){
+    window.location.href='';
+}else{
+    window.location.href='';
+}
+
+## history对象
+window对象给我们提供了一个history对象，与浏览器历史记录进行交互，该对象包含用户（在浏览器窗口中）访问过的URL
+history对象的方法：
+①back() 后退
+②forward() 前进
+③go() 前进后退功能  参数如果是1 前进1个页面 如果是-1 后退1个页面
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <a href="list.html">惦记我去往列表页</a>
+    <button>前进</button>
+    <script>
+      var btn = document.querySelector("button");
+      btn.addEventListener("click", function () {
+        history.forward();
+      });
+    </script>
+  </body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <a href="index.html">点击我去往首页</a>
+    <button>后退</button>
+    <script>
+      var btn = document.querySelector("button");
+      btn.addEventListener("click", function () {
+        history.back();
+      });
+    </script>
+  </body>
+</html>
