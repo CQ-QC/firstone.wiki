@@ -1705,7 +1705,8 @@ history对象的方法：
     <script>
       var btn = document.querySelector("button");
       btn.addEventListener("click", function () {
-        history.forward();
+        //history.forward();
+        history.go(1);
       });
     </script>
   </body>
@@ -1726,8 +1727,81 @@ history对象的方法：
     <script>
       var btn = document.querySelector("button");
       btn.addEventListener("click", function () {
-        history.back();
+        //history.back();
+        history.go(-1);
       });
     </script>
   </body>
 </html>
+
+
+
+# PC端网页特效
+## 元素偏移量offset系列
+### offset概述
+offset翻译过来就是偏移量，我们使用offset系列相关属性可以动态的得到该元素的位移（偏移），大小等。
+①获得元素距离带有定位的父元素的位置
+②获得元素自身的大小
+③注意：返回的数值都不带单位
+
+offset系列常用的属性
+element.offsetParent 返回作为该元素带有定位的父级元素 如果父级都没有定位则返回body
+element.offsetTop 返回元素相对带有定位父元素上方的偏移
+element.offserLeft 返回元素相对带有定位父元素左边框的偏移
+element.offsetWidth 返回自身包括padding、边框、内容区的宽度，返回值不带单位
+element.offsetHeight 返回自身包括padding、边框、内容区的高度，返回数值不带单位
+
+### offset与style的区别
+offset
+offset可以得到任意样式表（行内、内嵌）中的样式值
+offset系列获得的数值是没有单位的
+offsetWidth包含padding+border+width
+offsetWidth等属性是只读属性，只能获取不能赋值
+所以，我们想要获取元素大小位置，用offset更合适
+
+style
+style只能得到行内样式表中的样式值
+style.width获得的是带有单位的字符串
+style.width获得不包含padding和border的值
+style.width是可读写属性，可以获取也可以赋值
+所以，我们想要给元素更改值，则需要用style改变
+
+案例：获取鼠标在盒子内的坐标
+①首先得到鼠标在页面中的坐标（e.pageX,e.pageY）
+②其次得到盒子在页面中的距离（box.offsetLeft,box.offsetTop）
+③用①减去②得到鼠标在盒子内的距离
+④如果想要移动一下鼠标就获得最新的坐标，使用鼠标移动事件mousemove
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box {
+        margin-top: 200px;
+        margin-left: 200px;
+        width: 200px;
+        height: 200px;
+        background-color: pink;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box"></div>
+    <script>
+      var box = document.querySelector(".box");
+
+      box.addEventListener("click", function (e) {
+        console.log(e.pageX);
+        console.log(e.pageY);
+        console.log(box.offsetLeft);
+        console.log(box.offsetTop);
+        var x = e.pageX - box.offsetLeft;
+        var y = e.pageY - box.offsetTop;
+        this.innerHTML = "x坐标是" + x + "y坐标是" + y;
+      });
+    </script>
+  </body>
+</html>
+
