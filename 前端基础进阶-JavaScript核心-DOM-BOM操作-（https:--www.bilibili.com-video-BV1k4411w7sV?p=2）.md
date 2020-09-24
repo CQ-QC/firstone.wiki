@@ -1814,3 +1814,179 @@ style.width是可读写属性，可以获取也可以赋值
 案例分析：
 1.点击弹出层，模态框和遮挡层就会显示出来display:block;
 2.点击关闭按钮，模态框和遮挡层就会隐藏起来display:none;
+3.鼠标放到模态框最上面一行，可以按住鼠标拖拽模态框在页面移动
+4.鼠标松开，可以停止拖拽模态框移动
+5.在页面中拖拽的原理：鼠标按下并且移动，之后松开鼠标 mousedown mousemove mouseup
+6.拖拽过程：鼠标移动过程中，获得最新的值赋值给模态框的top和left值，这样模态框可以跟着鼠标走
+7.鼠标按下触发的事件源是最上面一行，就是id为title
+8.鼠标的坐标 减去 鼠标在盒子内的坐标，才是模态框真正的位置
+9.鼠标按下，我们要得到鼠标在盒子内的坐标
+10.鼠标移动，就让模态框的坐标设置为：鼠标的坐标 减去 鼠标在盒子内的坐标即可，注意移动事件写到按下事件里面
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .login {
+        display: none;
+        width: 512px;
+        height: 280px;
+        position: fixed;
+        border: #ebebeb solid 1px;
+        left: 50%;
+        top: 50%;
+        background: #ffffff;
+        box-shadow: 0px 0px 20px #ddd;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
+      .login-title {
+        width: 100%;
+        margin: 10px 0px 0px 0px;
+        text-align: center;
+        line-height: 40px;
+        height: 40px;
+        font-size: 18px;
+        position: relative;
+        cursor: move;
+      }
+      .login-input-content {
+        margin-top: 20px;
+      }
+      .login-buttton {
+        width: 50%;
+        margin: 30px auto 0px auto;
+        line-height: 40px;
+        font-size: 14px;
+        border: #ebebeb 1px solid;
+        text-align: center;
+      }
+      .login-bg {
+        display: none;
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0px;
+        left: 0px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      a {
+        text-decoration: none;
+        color: #000000;
+      }
+      .login-button a {
+        display: block;
+      }
+      .login-input input.list-input {
+        float: left;
+        line-height: 35px;
+        height: 35px;
+        width: 350px;
+        border: #ebebeb 1px solid;
+        text-indent: 5px;
+      }
+      .login-input {
+        overflow: hidden;
+        margin: 0px 0px 20px 0px;
+      }
+      .login-input label {
+        float: left;
+        width: 90px;
+        padding-right: 10px;
+        text-align: right;
+        line-height: 35px;
+        height: 35px;
+        font-size: 14px;
+      }
+      .login-title span {
+        position: absolute;
+        font-size: 12px;
+        right: -20px;
+        top: -30px;
+        background: #ffffff;
+        border: #ebebeb solid 1px;
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-header">
+      <a id="link" href="javascript:;">点击，弹出登录框</a>
+    </div>
+    <div class="login" id="login">
+      <div id="title" class="login-title">
+        登录会员
+        <span
+          ><a href="javascript:void(0);" id="closeBtn" class="close-login"
+            >关闭</a
+          ></span
+        >
+      </div>
+      <div class="login-input-content">
+        <div class="login-input">
+          <label>用户名：</label>
+          <input
+            type="text"
+            placeholder="请输入用户名"
+            name="info[username]"
+            id="username"
+            class=""
+          />
+        </div>
+        <div class="login-input">
+          <label>登录密码：</label>
+          <input
+            type="password"
+            placeholder="请输入登陆密码"
+            name="info[password]"
+            id="login-button-submit"
+          />
+        </div>
+      </div>
+      <div class="login-button" id="loginBtn">
+        <a href="javascript:void(0);" id="login-button-submit"></a>
+      </div>
+    </div>
+    <!-- 遮盖层 -->
+    <div id="bg" class="login-bg"></div>
+    <script>
+      //1.获取元素
+      var login = document.querySelector(".login");
+      var mask = document.querySelector(".login-bg");
+      var link = document.querySelector("#link");
+      var closeBtn = document.querySelector("#closeBtn");
+      var title = document.querySelector("#title");
+      //2.点击链接link 让mask 和login显示出来
+      link.addEventListener("click", function () {
+        mask.style.display = "block";
+        login.style.display = "block";
+      });
+      //3.点击closeBtn 就隐藏mask 和login
+      closeBtn.addEventListener("click", function () {
+        mask.style.display = "none";
+        login.style.display = "none";
+      });
+      //4.开始拖拽
+      //①当鼠标按下，就获得鼠标在盒子内的坐标
+      title.addEventListener("mousedown", function (e) {
+        var x = e.pageX - login.offsetLeft;
+        var y = e.pageY - login.offsetTop;
+        //②鼠标移动的时候，把鼠标在页面中的做白哦，减去 鼠标在盒子内的坐标就是模态框的left和top值
+        document.addEventListener("mousemove", move);
+        function move(e) {
+          login.style.left = e.pageX - x + "px";
+          login.style.top = e.pageY - y + "px";
+        }
+        //③鼠标弹起，就让鼠标移动时间移除
+        document.addEventListener("mouseup", function () {
+          document.removeEventListener("mousemove", move);
+        });
+      });
+    </script>
+  </body>
+</html>
+
