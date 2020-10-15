@@ -2060,3 +2060,54 @@ window.addEventListener('load',function(){
 })
 
 })
+
+## 元素可视区client系列
+client翻译过来是客户端，可以动态的获得边框的大小，元素得大小
+element.clientTop 返回元素上边框的大小
+element.clientLeft 返回元素左边框的大小
+element.clientWidth 返回自身包括padding,内容区的宽度，不含边框，返回数值不带单位
+element.clientHeight 返回自身包括padding,内容区的高度，不含边框，返回数值不带单位
+
+案例：淘宝flexible.js源码分析
+立即执行函数(function(){})()   不需要调用，立即就能执行的函数
+主要作用：创建一个独立的作用域
+写法：
+①(function(){})()
+例如：(function(a,b){
+   console.log(a+b);
+})(1,2);
+②(function(){}());
+例如：
+(function(a+b){
+   console.log(a+b);
+}(1，2));
+立即执行函数最大的作用就是独立创建了一个作用域，里面的所有变量都是局部变量 不会有命名冲突的情况
+
+## 元素scroll系列属性
+scroll翻译过来是滚动，可以动态的获得元素得大小，滚动距离
+element.scrollTop 返回被卷去的上侧距离，返回数值不带单位
+element.scrollLeft 返回被卷去的左侧距离，返回数值不带单位
+element.scrollWidth 返回自身的实际宽度，不含边框，返回数值不带单位
+element.scrollHeight 返回自身的实际高度，不含边框，返回数值不带单位
+案例：仿淘宝固定右侧侧边栏
+①原先侧边栏是绝对定位
+②当页面滚动到一定位置，侧边栏改为固定定位
+③页面继续滚动，会让返回顶部显示出来 
+案例分析：
+①需要用到页面滚动事件scroll 因为是页面滚动，所以事件源是document
+②滚动到某个位置，就是判断页面被卷去的上部值
+③页面被卷去的头部：可以通过window.pageYOffset 获得 如果是被卷去的左侧 window.pageXOffset
+④ 注意，元素被卷去的头部是element.scrollTop，如果是页面被卷去的头部则是window.pageYOffset
+
+## mouseseenter和mouseover的区别
+mouseseenter只有经过自身才触发
+mouseover经过自身和孩子都会触发事件
+之所以这样是因为mouseseenter不会冒泡
+
+## 动画函数封装
+动画实现原理：
+核心原理：通过定时器setlnterval()不断移动盒子位置
+实现步骤：
+①获取盒子当前位置
+②让盒子在当前位置加上1个移动距离
+③利用定时器不断重复这个操作
