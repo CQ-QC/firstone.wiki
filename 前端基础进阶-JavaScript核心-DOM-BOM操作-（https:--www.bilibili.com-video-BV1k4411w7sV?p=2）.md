@@ -2106,13 +2106,78 @@ mouseover经过自身和孩子都会触发事件
 
 ## 动画函数封装
 动画实现原理：
-核心原理：通过定时器setlnterval()不断移动盒子位置
+核心原理：通过定时器obj.timer=setlnterval(function(){},30);不断移动盒子位置
 实现步骤：
-①获取盒子当前位置
+①获取盒子当前位置obj.offsetleft
 ②让盒子在当前位置加上1个移动距离
+obj.style.left=obj.offsetleft+1+'px';
 ③利用定时器不断重复这个操作（①②）
 ④加一个结束定时器的条件
+clearInterval(timer);
 ⑤注意此元素需要添加定位，才能使用element.style.left
 
 动画函数的封装
-注意：函数要传递2个参数，动画对象和移动道德距离
+注意：函数要传递2个参数，动画对象和移动到的距离
+animate(obj,target){}
+eg:
+function animate(obj, target) {
+           var timer = setInterval(function () {
+             if (obj.offsetLeft >= target) {
+               //停止动画 本质是停止定时器
+               clearInterval(timer);
+             }
+             obj.style.left = obj.offsetLeft + 5 + "px";
+           }, 30);
+         }
+
+         var div = document.querySelector("div");
+         var span = document.querySelector("span");
+         //调用函数
+         animate(div, 400);
+         animate(span, 600);
+
+
+动画函数给不同元素记录不同定时器
+如果多个元素使用这个动画函数，每次都要var声明定时器，我们可以给不同元素使用不同的定时器（自己专门用自己的定时器）
+核心原理：利用JS是一门动态语言，可以很方便的给当前对象添加属性
+eg:
+ //obj.timer 是给不同的元素指定了不同的定时器
+      function animate(obj, target) {
+        //bug:当不断地点击按钮，这个元素的速度会越来越快，因为开启了太多的定时器
+        //解决方案：让元素只有一个定时器执行,每次先清除之前的定时器
+        clearInterval(obj.timer);
+        obj.timer = setInterval(function () {
+          if (obj.offsetLeft >= target) {
+            //停止动画 本质是停止定时器
+            clearInterval(timer);
+          }
+          obj.style.left = obj.offsetLeft + 5 + "px";
+        }, 30);
+      }
+
+      var div = document.querySelector("div");
+      var span = document.querySelector("span");
+      var btn = document.querySelector("button");
+      //调用函数
+
+      animate(div, 400);
+      btn.addEventListener("click", function () {
+        animate(span, 600);
+      });
+
+ //bug:当不断地点击按钮，这个元素的速度会越来越快，因为开启了太多的定时器
+ //解决方案：让元素只有一个定时器执行,每次先清除之前的定时器
+ clearInterval(obj.timer);
+
+缓动动画原理
+缓动动画就是让元素运动速度有所变化，最常用的是让速度慢慢停下来
+思路：
+1.让盒子每次移动的距离慢慢变小，速度就会慢慢落下来
+2.核心算法：(目标值-现在的位置)/10 做为每次移动的距离步长
+step = (target - obj.offsetleft) / 10;
+3.停止的条件是：让当前盒子位置等于目标位置就停止定时器
+4.注意步长值需要取整 
+step = Math.ceil((target - obj.offsetleft) / 10);
+
+匀速动画：就是 盒子当前的位置+固定的值
+缓动动画：盒子当前的位置+变化值((目标值-现在的位置)/10)
