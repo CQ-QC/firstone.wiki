@@ -2181,3 +2181,19 @@ step = Math.ceil((target - obj.offsetleft) / 10);
 
 匀速动画：就是 盒子当前的位置+固定的值
 缓动动画：盒子当前的位置+变化值((目标值-现在的位置)/10)
+
+
+动画函数添加回调函数
+回调函数原理：函数作为一个参数，将这个函数作为参数传到另一个函数里面，当那个函数执行完之后，再执行传进去的这个函数，这个过程叫做回调
+animate(obj, target，callback){
+  clear(obj.timer);
+  if(callback){callback()}
+}
+animate(div,500,function(){
+   div.style.background-color:red;
+})
+
+回调函数写的位置：定时器结束的位置
+
+
+动画函数封装到单独的JS文件里面
